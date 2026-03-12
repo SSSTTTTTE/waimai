@@ -1,0 +1,17 @@
+{
+  "name": "waimai",
+  "version": "1.0.0",
+  "description": "Stitch 导入的外卖网站，包含前后端联动与多角色页面逻辑",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>管理员端 - 系统概览</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-primary/10 bg-white dark:bg-background-dark/50 flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-white">settings_suggest</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-primary">管理后台</h1>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>仪表盘</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>用户管理</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>商家管理</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>订单管理</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>数据统计</span>
+</a>
+</nav>
+<div class="p-4 border-t border-primary/10">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="Avatar" data-alt="管理员头像" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-EUUpQqG6ALnGynsKlxO0CHzH0upW3C_Tor-9QzqZePyMNnHrbpUHH9Tcc_IgsOQfWeXajeIOEJr5dYtkRMHDhnCDHySAxfOOq1gnzv3GHNu6LTgFzPcUx-Cyy7ZNHIKarlhLDxFSLuzxoBKr9Z6JsFsE1AuXT0lIi1rtP9Anm9wCIhaU3uJA7P7bdpG8gVNvS8wczjxpa9i9V3quLk5Op9lB80qWsGGOTahfUcG0jX70snJlQm9Iwpt96XfLWPSmCYWITtHRBUU"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">系统管理员</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">admin@system.com</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Top Navigation -->
+<header class="h-16 border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center bg-primary/5 rounded-full px-4 py-1.5 w-96 border border-primary/10">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400" id="admin-search" placeholder="搜索订单、用户或商家..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-600 dark:text-slate-300 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-6 w-px bg-primary/20"></div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors" id="admin-create-action" type="button">
+                    创建新活动
+                </button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Hero Stats -->
+<div class="space-y-2">
+<h2 class="text-3xl font-black tracking-tight">系统概览</h2>
+<p class="text-slate-500 dark:text-slate-400">实时监控全平台运行状态与核心业务指标</p>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-background-dark/30 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600">person_add</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-full" id="admin-metric-users-trend">+12%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">活跃用户</p>
+<p class="text-2xl font-bold mt-1" id="admin-metric-users">12,840</p>
+</div>
+<div class="bg-white dark:bg-background-dark/30 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">storefront</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-full" id="admin-metric-merchants-trend">+5.4%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">入驻商家</p>
+<p class="text-2xl font-bold mt-1" id="admin-metric-merchants">1,250</p>
+</div>
+<div class="bg-white dark:bg-background-dark/30 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600">shopping_cart</span>
+</div>
+<span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-full" id="admin-metric-orders-trend">-2.1%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">今日订单</p>
+<p class="text-2xl font-bold mt-1" id="admin-metric-orders">3,420</p>
+</div>
+<div class="bg-white dark:bg-background-dark/30 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600">payments</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-full" id="admin-metric-gmv-trend">+8.2%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">总成交额 (GMV)</p>
+<p class="text-2xl font-bold mt-1" id="admin-metric-gmv">¥458,200</p>
+</div>
+</div>
+<!-- Tabbed Management Section -->
+<div class="bg-white dark:bg-background-dark/30 rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="border-b border-primary/10 px-6 pt-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">管理列表</h3>
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 border border-primary/20 rounded-lg text-sm hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                                筛选
+                            </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 border border-primary/20 rounded-lg text-sm hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                                导出
+                            </button>
+</div>
+</div>
+<div class="flex gap-8">
+<button class="pb-4 text-sm font-bold text-primary border-b-2 border-primary" data-admin-tab="users" type="button">用户列表</button>
+<button class="pb-4 text-sm font-medium text-slate-500 hover:text-primary transition-colors border-b-2 border-transparent" data-admin-tab="merchants" type="button">商家列表</button>
+<button class="pb-4 text-sm font-medium text-slate-500 hover:text-primary transition-colors border-b-2 border-transparent" data-admin-tab="orders" type="button">全平台订单</button>
+</div>
+</div>
+<!-- Content Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-background-dark/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-bold tracking-wider">
+<tr id="admin-table-head">
+<th class="px-6 py-4">用户</th>
+<th class="px-6 py-4">账号等级</th>
+<th class="px-6 py-4">注册日期</th>
+<th class="px-6 py-4">最后在线</th>
+<th class="px-6 py-4">状态</th>
+<th class="px-6 py-4 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5" id="admin-table-body">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 overflow-hidden">
+<img alt="Avatar" data-alt="用户头像 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCni9BNz1Ko9y5-WDMybd_fIFmHRgYa9eghuuCoGSEcAauekjas2Mh-B1CSN7u8uYBf_uItLQhw_l-mpJF5cgbKL_ayc2KupDiCnPmr_AGMhu2TSv6VVCEUhuISKlDE8V9bYUsCP7C9uO2TEhUCTILiOj0IXSPbYvTe1sRa2sQR_VF1axHBKS4SbunQw1t9XPvhaIi0wK17L102I8uCSl4cyNVvPeOuqEfeeaqeZjHOgsrchnBpu0fPEUdg6r34fJUUpdrr0hoocyM"/>
+</div>
+<div>
+<p class="font-semibold text-sm">陈志豪</p>
+<p class="text-xs text-slate-500">ID: 882941</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium bg-primary/10 text-primary px-2 py-0.5 rounded">黄金会员</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-10-15</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">10分钟前</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="text-xs font-medium text-green-600">活跃中</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 rounded hover:bg-primary/10 text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 overflow-hidden">
+<img alt="Avatar" data-alt="用户头像 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgL71lvVuYCeMuqdoWGf7m-rtTeBizzT-tX1UrYnmNz6w-wb0fQ-SS6QTGCm9iZ1in-9Gj5rpx3Vd6eaFpzJLpc_4RFvEqioFC2MF6sy7XTKXlZQbLWP1-Tl_IZFWyjt3-upfXS7U8SJPO6khWawDOO-oUrZ1v9W9BPS4sSoQmuz7ldBmxdWlFEDi60i3Ui4CMXMNuEmutWz5PGXh9hGTiTFmrj_ODnNKCybOUWPB0ZXgu2gmgOHMi3Xml8vHojZCKrHPaWDkDVbw"/>
+</div>
+<div>
+<p class="font-semibold text-sm">王晓芳</p>
+<p class="text-xs text-slate-500">ID: 882956</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded">普通用户</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-11-02</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2小时前</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="text-xs font-medium text-green-600">活跃中</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 rounded hover:bg-primary/10 text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 overflow-hidden">
+<img alt="Avatar" data-alt="用户头像 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwDPuHPC6_VhYvniEMw90gv1Lsl4HGNldHHJuot8jB7cYH_aMC82VKZ2tNKGNfXL3unxfwrD97v5CPDqIi4qaP4acbm9m7YSVbl5r7K5_klIm0EK6oBNAQcjjQMj6yEB0ZOK0Q9aU1E3OCFtTU750yJAmLh2ah2t7tr5b1-25OgMWepgezstuBxC-CQGPj0FnPa2F6XPEPbJfXTpSc6eMtIJByaLycRP02DWowGgm-_1gbhxBGICsJQvczI1GfC3OTBOuOgzh22Q0"/>
+</div>
+<div>
+<p class="font-semibold text-sm">刘明明</p>
+<p class="text-xs text-slate-500">ID: 883012</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium bg-primary/10 text-primary px-2 py-0.5 rounded">白钻会员</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">2023-12-20</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">3天前</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-slate-300 rounded-full"></span>
+<span class="text-xs font-medium text-slate-500">离线</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 rounded hover:bg-primary/10 text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 border-t border-primary/10 flex items-center justify-between">
+<p class="text-sm text-slate-500">显示第 1 至 10 条，共 1,284 条记录</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 hover:bg-primary/5">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white font-bold text-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 hover:bg-primary/5 text-sm font-medium">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 hover:bg-primary/5 text-sm font-medium">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 hover:bg-primary/5">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Activity & Distribution -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Activity Feed -->
+<div class="bg-white dark:bg-background-dark/30 p-6 rounded-xl border border-primary/10 shadow-sm">
+<h3 class="font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                        最近系统动态
+                    </h3>
+<div class="space-y-6" id="admin-activity-list">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">account_circle</span>
+</div>
+<div class="flex-1">
+<p class="text-sm">
+<span class="font-bold">新商家入驻申请:</span>
+<span class="text-primary font-medium">“乐活便利店”</span> 提交了入驻资质。
+                                </p>
+<p class="text-xs text-slate-500 mt-1">2分钟前</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600 text-xl">check_circle</span>
+</div>
+<div class="flex-1">
+<p class="text-sm">
+<span class="font-bold">审核通过:</span> 
+                                    商家 <span class="font-medium">“鲜果派对”</span> 的促销活动已审核通过。
+                                </p>
+<p class="text-xs text-slate-500 mt-1">15分钟前</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-orange-600 text-xl">report</span>
+</div>
+<div class="flex-1">
+<p class="text-sm">
+<span class="font-bold">系统警报:</span> 
+                                    支付接口响应延迟超过 2s，请及时跟进。
+                                </p>
+<p class="text-xs text-slate-500 mt-1">1小时前</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-sm font-medium text-primary hover:bg-primary/5 rounded-lg transition-colors border border-primary/10">
+                        查看全部动态
+                    </button>
+</div>
+<!-- Regional Heatmap Placeholder -->
+<div class="bg-white dark:bg-background-dark/30 p-6 rounded-xl border border-primary/10 shadow-sm flex flex-col">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">map</span>
+                        用户分布热度 (TOP 5 城市)
+                    </h3>
+<div class="flex-1 min-h-[250px] relative rounded-lg overflow-hidden flex items-center justify-center bg-slate-50 dark:bg-background-dark/50">
+<div class="absolute inset-0 opacity-20 bg-cover bg-center" data-alt="城市分布地图示意图" data-location="China" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0rt1vFxkrlmbbld387MOM7sr-zDzckYM5OwjUTYW3SEc4dpefeFjOve997BZC026L4cToi39vfU5UnFuROn3DSVz1XJGLOkEz7XJmEiDEi72cz2IY2PrVeJFXUIgFvVEYJ_7BsHC6b0oAY5YNvoFmd_kP0xEEG-JRb-YGQqPjbCPjrVY73DQO5gW6GVoLQDDrtPoIsgDEO3AG0y4CzBFndKweRgaEjJcjj5JnjyxidWv5_xFLob9D9wLl4YCeBo6aDUV_TCZkGBo')"></div>
+<div class="relative z-10 w-full px-6 space-y-4" id="admin-city-list">
+<div>
+<div class="flex justify-between text-xs font-bold mb-1">
+<span>上海</span>
+<span>42%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 42%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1">
+<span>北京</span>
+<span>28%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 28%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1">
+<span>深圳</span>
+<span>15%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script defer src="/js/api.js"></script>
+<script defer src="/js/admin.js"></script>
+</body></html>

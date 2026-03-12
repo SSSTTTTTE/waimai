@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>确认订单 - 美食商城</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 md:px-40">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">shopping_basket</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">确认订单</h2>
+</div>
+<div class="flex items-center gap-2 text-sm font-medium text-slate-500">
+<span class="text-primary">购物车</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span>结算付款</span>
+</div>
+</header>
+<main class="flex-1 px-4 py-8 md:px-40">
+<div class="mx-auto max-w-[960px] space-y-6">
+<!-- Delivery Address Section -->
+<section class="overflow-hidden rounded-xl bg-white dark:bg-slate-900/50 shadow-sm border border-primary/5">
+<div class="flex items-center justify-between p-6">
+<div class="flex items-start gap-4">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="text-lg font-bold" id="address-detail">深圳市南山区科技园北区</p>
+<span class="rounded bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary" id="address-tag">公司</span>
+</div>
+<p class="mt-1 text-slate-500" id="address-contact">张先生 <span class="mx-1">|</span> 138****8888</p>
+</div>
+</div>
+<button class="flex items-center gap-1 text-primary hover:opacity-80" id="address-edit" type="button">
+<span class="text-sm font-bold">修改</span>
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<div class="h-1 w-full bg-gradient-to-r from-primary/20 via-primary/60 to-primary/20"></div>
+</section>
+<!-- Order Items List -->
+<section class="rounded-xl bg-white dark:bg-slate-900/50 shadow-sm border border-primary/5">
+<div class="border-b border-primary/5 p-4 px-6">
+<h3 class="text-lg font-bold">已选菜品</h3>
+</div>
+<div class="divide-y divide-primary/5" id="cart-items">
+<!-- Item 1 -->
+<div class="flex items-center justify-between gap-4 p-6">
+<div class="flex items-center gap-4">
+<div class="size-20 shrink-0 rounded-lg bg-center bg-no-repeat bg-cover border border-primary/5" data-alt="Gong Bao Chicken dish with peanuts" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0036J1F6OVxi-9Op_orAiknsZalYhSztygRAMf0zGcpOjzykdaRC2l6ZiAhbrs3ecWYHB3VxkRCr4Gfv2F41FOFSIMH-kyzwR7zLc1uLQrI6PeePDJX3KVlaijUmwoN_H2JPbuvahpxeNomKDKG4AIIxUukh6pB_zQhHQ2TvFOntZ4ampD4g8EQ007QDAC1KPhijoKz5RfsKPsFHKB0K_lw5yWPYmlmoccBviKuaLBesesffQQdW5khpaRcG-wOJlcbWtnr9j4rE");'></div>
+<div class="flex flex-col gap-1">
+<p class="text-base font-bold">经典宫保鸡丁</p>
+<p class="text-sm text-slate-500">微辣 / 标准份</p>
+<p class="text-lg font-bold text-primary">￥48.00</p>
+</div>
+</div>
+<div class="flex items-center gap-3 rounded-full border border-primary/10 bg-slate-50 dark:bg-slate-800/50 p-1">
+<button class="flex size-8 items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="flex size-8 items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between gap-4 p-6">
+<div class="flex items-center gap-4">
+<div class="size-20 shrink-0 rounded-lg bg-center bg-no-repeat bg-cover border border-primary/5" data-alt="Steamed sea bass with herbs" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAny7633sVGzxK4C3VysG37gZi3YfHubc0R1qpGl6kOs8hlZZ42UsEWJD1NMHe0YSe7J_RhUOe4rXIDkN9eOnqk49CtoVqmwzIIILt2id4aSa7EoKIhBFZjxrN3dxmKG2ta_cTWHKhlnxW9XOv4lVFH11dvH9eLniR73SP2l6mFy4HHtuhjsyINjiye3Hj2Vzj3UUtvlaY7I5Vp7lG17L5jTRrb0KajwetYgAQa50ZDlFqNkB6NUXjfzltPSs0CQu-G1bSLaDrxO2E");'></div>
+<div class="flex flex-col gap-1">
+<p class="text-base font-bold">清蒸鲈鱼</p>
+<p class="text-sm text-slate-500">清淡 / 约500g</p>
+<p class="text-lg font-bold text-primary">￥88.00</p>
+</div>
+</div>
+<div class="flex items-center gap-3 rounded-full border border-primary/10 bg-slate-50 dark:bg-slate-800/50 p-1">
+<button class="flex size-8 items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="flex size-8 items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="rounded-xl bg-white dark:bg-slate-900/50 p-6 shadow-sm border border-primary/5 space-y-4">
+<div class="flex justify-between text-base">
+<span class="text-slate-500">商品总计</span>
+<span class="font-medium" id="summary-subtotal">￥136.00</span>
+</div>
+<div class="flex justify-between text-base">
+<span class="text-slate-500">包装费</span>
+<span class="font-medium" id="summary-packaging">￥4.00</span>
+</div>
+<div class="flex justify-between text-base">
+<span class="text-slate-500">配送费</span>
+<span class="font-medium text-primary" id="summary-delivery">免运费</span>
+</div>
+<div class="h-px w-full bg-primary/10"></div>
+<div class="flex justify-between items-center">
+<span class="text-lg font-bold">应付总计</span>
+<span class="text-2xl font-bold text-primary" id="summary-total">￥140.00</span>
+</div>
+</section>
+<!-- Payment Method & Checkout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900/50 p-4 border border-primary/10 w-full text-left" data-payment="cod" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">payments</span>
+<div class="flex flex-col">
+<span class="text-sm font-bold">货到付款</span>
+<span class="text-xs text-slate-500">先收货，后支付</span>
+</div>
+</div>
+<div class="size-6 rounded-full border-2 border-primary bg-primary flex items-center justify-center">
+<div class="size-2 rounded-full bg-white"></div>
+</div>
+</button>
+<button class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900/50 p-4 border border-primary/10 opacity-60 w-full text-left" data-payment="online" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">account_balance_wallet</span>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-400">在线支付</span>
+<span class="text-xs text-slate-500">推荐使用</span>
+</button>
+</div>
+<div class="size-6 rounded-full border-2 border-slate-300"></div>
+</div>
+</div>
+<!-- Bottom Action Bar (Mobile Sticky) -->
+<div class="flex items-center justify-between gap-4 p-4 mt-8">
+<div class="hidden md:flex flex-col">
+<span class="text-xs text-slate-500 uppercase tracking-wider">订单总额</span>
+<span class="text-2xl font-black text-primary" id="summary-total-large">￥140.00</span>
+</div>
+<button class="flex-1 md:flex-none md:px-12 h-14 rounded-full bg-primary text-white text-lg font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="place-order" type="button">
+                            确认下单
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Decorative -->
+<footer class="mt-auto border-t border-primary/5 py-10 text-center text-slate-400 text-sm">
+<p>© 2024 精选美食速递. 清爽简约 · 品质生活</p>
+</footer>
+</div>
+</div>
+<script defer src="/js/api.js"></script>
+<script defer src="/js/cart.js"></script>
+</body></html>

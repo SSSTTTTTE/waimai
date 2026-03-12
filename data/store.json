@@ -1,0 +1,513 @@
+{
+  "users": [
+    {
+      "id": "user-customer-1",
+      "role": "customer",
+      "name": "张先生",
+      "phone": "13800000001",
+      "maskedPhone": "138****0001",
+      "password": "123456",
+      "membership": "黄金会员",
+      "state": "green",
+      "stateLabel": "活跃中",
+      "registeredAt": "2023-10-15",
+      "lastSeen": "10分钟前",
+      "internalCode": "882941",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCni9BNz1Ko9y5-WDMybd_fIFmHRgYa9eghuuCoGSEcAauekjas2Mh-B1CSN7u8uYBf_uItLQhw_l-mpJF5cgbKL_ayc2KupDiCnPmr_AGMhu2TSv6VVCEUhuISKlDE8V9bYUsCP7C9uO2TEhUCTILiOj0IXSPbYvTe1sRa2sQR_VF1axHBKS4SbunQw1t9XPvhaIi0wK17L102I8uCSl4cyNVvPeOuqEfeeaqeZjHOgsrchnBpu0fPEUdg6r34fJUUpdrr0hoocyM",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****8888",
+        "detail": "深圳市南山区科技园北区"
+      }
+    },
+    {
+      "id": "user-customer-2",
+      "role": "customer",
+      "name": "王晓芳",
+      "phone": "13800000011",
+      "maskedPhone": "138****0011",
+      "password": "123456",
+      "membership": "普通用户",
+      "state": "green",
+      "stateLabel": "活跃中",
+      "registeredAt": "2023-11-02",
+      "lastSeen": "2小时前",
+      "internalCode": "882956",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCgL71lvVuYCeMuqdoWGf7m-rtTeBizzT-tX1UrYnmNz6w-wb0fQ-SS6QTGCm9iZ1in-9Gj5rpx3Vd6eaFpzJLpc_4RFvEqioFC2MF6sy7XTKXlZQbLWP1-Tl_IZFWyjt3-upfXS7U8SJPO6khWawDOO-oUrZ1v9W9BPS4sSoQmuz7ldBmxdWlFEDi60i3Ui4CMXMNuEmutWz5PGXh9hGTiTFmrj_ODnNKCybOUWPB0ZXgu2gmgOHMi3Xml8vHojZCKrHPaWDkDVbw",
+      "address": {
+        "tag": "家",
+        "contactName": "王晓芳",
+        "contactPhone": "138****0011",
+        "detail": "上海市浦东新区世纪大道 88 号"
+      }
+    },
+    {
+      "id": "user-customer-3",
+      "role": "customer",
+      "name": "刘明明",
+      "phone": "13800000012",
+      "maskedPhone": "138****0012",
+      "password": "123456",
+      "membership": "白钻会员",
+      "state": "slate",
+      "stateLabel": "离线",
+      "registeredAt": "2023-12-20",
+      "lastSeen": "3天前",
+      "internalCode": "883012",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwDPuHPC6_VhYvniEMw90gv1Lsl4HGNldHHJuot8jB7cYH_aMC82VKZ2tNKGNfXL3unxfwrD97v5CPDqIi4qaP4acbm9m7YSVbl5r7K5_klIm0EK6oBNAQcjjQMj6yEB0ZOK0Q9aU1E3OCFtTU750yJAmLh2ah2t7tr5b1-25OgMWepgezstuBxC-CQGPj0FnPa2F6XPEPbJfXTpSc6eMtIJByaLycRP02DWowGgm-_1gbhxBGICsJQvczI1GfC3OTBOuOgzh22Q0",
+      "address": {
+        "tag": "学校",
+        "contactName": "刘明明",
+        "contactPhone": "138****0012",
+        "detail": "北京市海淀区中关村大街 100 号"
+      }
+    },
+    {
+      "id": "user-merchant-1",
+      "role": "merchant",
+      "merchantId": "merchant-1",
+      "name": "老王私房菜",
+      "phone": "13800000002",
+      "maskedPhone": "138****0002",
+      "password": "123456",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI"
+    },
+    {
+      "id": "user-admin-1",
+      "role": "admin",
+      "name": "系统管理员",
+      "phone": "13800000003",
+      "maskedPhone": "138****0003",
+      "password": "123456",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuC-EUUpQqG6ALnGynsKlxO0CHzH0upW3C_Tor-9QzqZePyMNnHrbpUHH9Tcc_IgsOQfWeXajeIOEJr5dYtkRMHDhnCDHySAxfOOq1gnzv3GHNu6LTgFzPcUx-Cyy7ZNHIKarlhLDxFSLuzxoBKr9Z6JsFsE1AuXT0lIi1rtP9Anm9wCIhaU3uJA7P7bdpG8gVNvS8wczjxpa9i9V3quLk5Op9lB80qWsGGOTahfUcG0jX70snJlQm9Iwpt96XfLWPSmCYWITtHRBUU"
+    }
+  ],
+  "merchants": [
+    {
+      "id": "merchant-1",
+      "name": "老王私房菜",
+      "category": "中餐",
+      "joinedAt": "2023-01-08",
+      "weeklyOrders": 268,
+      "state": "green",
+      "statusLabel": "营业中",
+      "internalCode": "M1024",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI"
+    },
+    {
+      "id": "merchant-2",
+      "name": "鲜果派对",
+      "category": "饮品",
+      "joinedAt": "2023-04-11",
+      "weeklyOrders": 194,
+      "state": "green",
+      "statusLabel": "营业中",
+      "internalCode": "M1058",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0"
+    },
+    {
+      "id": "merchant-3",
+      "name": "乐活便利店",
+      "category": "商超",
+      "joinedAt": "2024-02-18",
+      "weeklyOrders": 156,
+      "state": "slate",
+      "statusLabel": "审核中",
+      "internalCode": "M1092",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "dish-13b6c64d",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "name": "测试",
+      "category": "中餐",
+      "price": 100,
+      "originalPrice": null,
+      "rating": 4.8,
+      "description": "中餐 热门菜品",
+      "spec": "标准份",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBNPTa2YtalIX602P85h8EPQVf0uGaCkcszZFmI10SCQO8oPE4i4yVfQL671L_hfR8XHkTVD3sLoH4Dkxpn-ro1TdRtkFs8xVn0Nlp9rFYYQ8dGyJWdeWjIlAkFwbQNgsF8k-sNrdNvxSHELPfiAXpg9SlivPrtJr7OAsNPWaG6aE2oeE10B4qYhSN3z2VlOsTGAWPDfH00neWjnqWaB4nRkm16cjPFuVTjPjAfk7pKKZBJVpTOMa_HWv72S6K0KVW0AY5Fc2o6n64",
+      "stock": 30,
+      "isOnSale": true,
+      "sales": 0,
+      "internalCode": "10298"
+    },
+    {
+      "id": "dish-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老四川餐馆",
+      "name": "招牌宫保鸡丁套餐",
+      "category": "中餐",
+      "price": 32,
+      "originalPrice": 45,
+      "rating": 4.8,
+      "description": "包含：宫保鸡丁、米饭、时令蔬菜、老火例汤",
+      "spec": "微辣 / 标准份",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCqplsqyEKFqgOn8s8ld7-82mmd85vD4V9LQhtOhEAjseKPB2c_DPRW9awU8pX0BdBBbweodsfE63iwshhO-nFHj9Xf6sYQ_rLfbniTnTRSmKPDmpHIcN0by5nJVSudj3ziw6eWpYZ9Hfwy3adnnEuRMxCbR9iVMdNg2Ou4obXY6p2pX2XAV9NbqSmOCEPFaO0vN-HsjtFSq49iysF_qdLYiIMPhENoyq2LWDBOeqejKWjIGa3jULAq7y61OrJ86N-C6vfjYDu-vxo",
+      "stock": 37,
+      "isOnSale": false,
+      "sales": 129,
+      "internalCode": "10293"
+    },
+    {
+      "id": "dish-2",
+      "merchantId": "merchant-1",
+      "merchantName": "必胜披萨坊",
+      "name": "经典意式培根披萨",
+      "category": "快餐",
+      "price": 58,
+      "originalPrice": null,
+      "rating": 4.5,
+      "description": "12寸中份，满溢芝士与精选培根",
+      "spec": "12寸 / 经典款",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBZHUvqeHS9nTKPuqGpikj31kB9ljdZD1-3fT-k83Fpmd18OeMwe4Z_fYmLu6p_hpq9OUSfUQsDIegT4wO5S1t0m235BUHfNkjx_rfMQ0vYCCIUiWfakYEoY7J418w4rYS3kLobdzjr6Y_LGLrh6ySIZgB4rHnoP5KYYaTWoQFO1FxqAPpVfdPPaM14hcQhgAhljsndE3GocBL0EXBwWDdhhT00oVPMovfZXzy0RjPrfSzGjNROy2rcfvxzEUj7WE1zD2q4FR6adYU",
+      "stock": 29,
+      "isOnSale": true,
+      "sales": 97,
+      "internalCode": "10294"
+    },
+    {
+      "id": "dish-3",
+      "merchantId": "merchant-1",
+      "merchantName": "轻食实验室",
+      "name": "牛油果能量沙拉",
+      "category": "甜品",
+      "price": 36,
+      "originalPrice": null,
+      "rating": 4.9,
+      "description": "低脂低热量，健康减脂首选",
+      "spec": "低脂 / 轻食",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuA8B3Xag6pOZllyaRfy7Bkk1Kz9QHEzlCEVSq02daNG_ra2fNYGQ2oz1WnLPuEffglpgLz0no7eYFoOlbKr2yLNOqtkkKsD_zD4o24jyS2AERTWj-KmF_Y1ZbSnKmGiHijJ2Dth66QJ2yXuyUrOcIozPris7DUEYCjIzhlhCA7M4DScIDsYH2dlgZT9hqcIvquo_QtwBXYbceGxP6ISWitbe4pyBu93-62sJLfVqQ_Y7Mw4i-OcuutSC_WQ7ffeQMYvo0kpNyxcXHw",
+      "stock": 23,
+      "isOnSale": true,
+      "sales": 73,
+      "internalCode": "10295"
+    },
+    {
+      "id": "dish-4",
+      "merchantId": "merchant-1",
+      "merchantName": "东京食研所",
+      "name": "三文鱼寿司拼盘",
+      "category": "日料",
+      "price": 68,
+      "originalPrice": 88,
+      "rating": 4.7,
+      "description": "新鲜三文鱼搭配醋饭，现点现做",
+      "spec": "8贯",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBNPTa2YtalIX602P85h8EPQVf0uGaCkcszZFmI10SCQO8oPE4i4yVfQL671L_hfR8XHkTVD3sLoH4Dkxpn-ro1TdRtkFs8xVn0Nlp9rFYYQ8dGyJWdeWjIlAkFwbQNgsF8k-sNrdNvxSHELPfiAXpg9SlivPrtJr7OAsNPWaG6aE2oeE10B4qYhSN3z2VlOsTGAWPDfH00neWjnqWaB4nRkm16cjPFuVTjPjAfk7pKKZBJVpTOMa_HWv72S6K0KVW0AY5Fc2o6n64",
+      "stock": 16,
+      "isOnSale": true,
+      "sales": 51,
+      "internalCode": "10296"
+    },
+    {
+      "id": "dish-5",
+      "merchantId": "merchant-1",
+      "merchantName": "九宫格火锅",
+      "name": "经典双人火锅套餐",
+      "category": "火锅",
+      "price": 128,
+      "originalPrice": 158,
+      "rating": 4.9,
+      "description": "牛肉卷、毛肚、蔬菜拼盘与招牌锅底",
+      "spec": "双人餐",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDCZmdpC79E5iIpdz5N8G5K0nbgpdIOyjsV3GVqCd2DcJHCyFgk71HY_qRmvf7lA4arvIDuJ6cUvXtUVCCBbPWkq4ltLTZ_dfmtluepkeSfjXw1FIWZaMKqsOlUIazCX-HtW18r_9HPWKrPpUap7TvLL6pDetUZm-Uj99x1X-sLuaFOI8EoOSRQK2bQEpKKWRzjJMDDWpVwguMQGQWLV4zYVPHcmLbSgcA6rlkuf81sV38ueUw4D75VOHc2S3CF1YIuLddZPLAg2Gg",
+      "stock": 12,
+      "isOnSale": true,
+      "sales": 43,
+      "internalCode": "10297"
+    },
+    {
+      "id": "dish-6",
+      "merchantId": "merchant-1",
+      "merchantName": "手作咖啡",
+      "name": "精品拉花拿铁",
+      "category": "饮品",
+      "price": 32,
+      "originalPrice": null,
+      "rating": 4.6,
+      "description": "浓缩咖啡与鲜牛奶融合，丝滑细腻",
+      "spec": "热饮 / 大杯",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCuYJDzf-W2T9Tg4oOQ9KXPETx8Q5cHdPS_0HhBxar0AJzLW6dcEkjVqSHWBdDXe9BxQ0Gqs-aDP8J_TIGeU8-2l04yD70Ib1d3yD56X7ZqhU9NAu48B7En0i5-LEdRA3pkb4OViEut_H_mESBY7yiub07eSKzjuDMuBg4T6nOYbw1wjMlV3RMIL2ED1KgDN4wBwQtheMITUsclQD__Z6uhXwSsDxM2pEU6-gw4Tm_Llj0YQJpZjxAMJzkbKmVgwWLv2HHkM4kwU9c",
+      "stock": 0,
+      "isOnSale": true,
+      "sales": 89,
+      "internalCode": "10298"
+    },
+    {
+      "id": "dish-7",
+      "merchantId": "merchant-1",
+      "merchantName": "甜点时间",
+      "name": "巧克力甜甜圈",
+      "category": "甜品",
+      "price": 18,
+      "originalPrice": null,
+      "rating": 4.4,
+      "description": "外脆内软，撒满缤纷糖针",
+      "spec": "单份",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBxXdCXoQdCjfwqEpoTL6KkCqQmzBfvV4yP7wzhKzikcy_0-vuNreMtWfjQbnhePPUMsDl-Euz-2R1ehCbv9jpaEKrlvfx0QNEwznmmjGS84OoXcUKDwFZR7BeQSm7gbtIKv1M5P7cwNcuXk9yUd5fhFhQS8M81FILS4wpybmY3gqw8JV2C755fpL8ICj5uVy32UU-DY7EPYDCp2d1D3JpjKn1-7vYJAlfbM_C2KD3kOl4wByHJgRsZC6rtqjWPnRn_37MO2VrhoQg",
+      "stock": 45,
+      "isOnSale": true,
+      "sales": 20,
+      "internalCode": "10299"
+    }
+  ],
+  "carts": {
+    "user-customer-1": [
+      {
+        "dishId": "dish-1",
+        "quantity": 3
+      }
+    ],
+    "user-customer-2": [],
+    "user-customer-3": []
+  },
+  "orders": [
+    {
+      "id": "order-427e85f1",
+      "displayId": 1004,
+      "customerId": "user-customer-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-1",
+          "name": "招牌宫保鸡丁套餐",
+          "quantity": 1,
+          "price": 32
+        },
+        {
+          "dishId": "dish-2",
+          "name": "经典意式培根披萨",
+          "quantity": 1,
+          "price": 58
+        },
+        {
+          "dishId": "dish-3",
+          "name": "牛油果能量沙拉",
+          "quantity": 1,
+          "price": 36
+        }
+      ],
+      "subtotal": 126,
+      "packagingFee": 4,
+      "deliveryFee": 0,
+      "total": 130,
+      "paymentMethod": "cod",
+      "status": "pending",
+      "isUrgent": true,
+      "note": "货到付款，请备齐零钱。",
+      "createdAt": "2026-03-12T19:27:14.777Z",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****8888",
+        "detail": "深圳市南山区科技园北区"
+      },
+      "contactName": "张先生",
+      "contactPhone": "138****0001"
+    },
+    {
+      "id": "order-1001",
+      "displayId": 1024,
+      "customerId": "user-customer-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-1",
+          "name": "招牌红烧肉套餐",
+          "quantity": 3,
+          "price": 26
+        }
+      ],
+      "subtotal": 78,
+      "packagingFee": 0,
+      "deliveryFee": 0,
+      "total": 78,
+      "paymentMethod": "cod",
+      "status": "pending",
+      "isUrgent": true,
+      "note": "尽量快点，饿坏了，不要香菜。",
+      "createdAt": "2026-03-13T06:28:00.000Z",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****0000",
+        "detail": "软件园二期14号楼302室"
+      },
+      "contactName": "张先生",
+      "contactPhone": "138****0000"
+    },
+    {
+      "id": "order-1002",
+      "displayId": 1022,
+      "customerId": "user-customer-2",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-1",
+          "name": "手撕包菜",
+          "quantity": 1,
+          "price": 16.5
+        },
+        {
+          "dishId": "dish-2",
+          "name": "农家小炒肉",
+          "quantity": 1,
+          "price": 24
+        },
+        {
+          "dishId": "dish-3",
+          "name": "大米饭",
+          "quantity": 2,
+          "price": 8
+        }
+      ],
+      "subtotal": 56.5,
+      "packagingFee": 0,
+      "deliveryFee": 0,
+      "total": 56.5,
+      "paymentMethod": "online",
+      "status": "completed",
+      "isUrgent": false,
+      "note": "预计10分钟后出餐",
+      "createdAt": "2026-03-13T06:15:00.000Z",
+      "address": {
+        "tag": "家",
+        "contactName": "李女士",
+        "contactPhone": "150****8888",
+        "detail": "万科金域蓝湾A座505"
+      },
+      "contactName": "李女士",
+      "contactPhone": "150****8888",
+      "updatedAt": "2026-03-12T19:31:59.512Z"
+    },
+    {
+      "id": "order-1003",
+      "displayId": 1019,
+      "customerId": "user-customer-3",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-4",
+          "name": "特色大虾粉丝煲",
+          "quantity": 1,
+          "price": 82
+        },
+        {
+          "dishId": "dish-6",
+          "name": "鲜榨芒果汁",
+          "quantity": 1,
+          "price": 30
+        }
+      ],
+      "subtotal": 112,
+      "packagingFee": 0,
+      "deliveryFee": 0,
+      "total": 112,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "isUrgent": false,
+      "note": "",
+      "createdAt": "2026-03-13T04:12:00.000Z",
+      "address": {
+        "tag": "家",
+        "contactName": "陈先生",
+        "contactPhone": "177****4321",
+        "detail": "金地国际广场C1栋1202"
+      },
+      "contactName": "陈先生",
+      "contactPhone": "177****4321"
+    }
+  ],
+  "platformMetrics": {
+    "activeUsers": 12840,
+    "activeUsersTrend": "+12%",
+    "merchantCount": 1250,
+    "merchantTrend": "+5.4%",
+    "todayOrders": 3421,
+    "todayOrdersTrend": "-2.1%",
+    "gmv": 458330,
+    "gmvTrend": "+8.2%",
+    "cityDistribution": [
+      {
+        "city": "上海",
+        "share": 42
+      },
+      {
+        "city": "北京",
+        "share": 28
+      },
+      {
+        "city": "深圳",
+        "share": 15
+      }
+    ]
+  },
+  "activities": [
+    {
+      "id": "activity-94924b07",
+      "time": "2026-03-12T19:31:59.512Z",
+      "icon": "check_circle",
+      "tone": "green",
+      "title": "商家处理订单",
+      "content": "订单 #1022 已更新为「已完成」。",
+      "timeLabel": "刚刚"
+    },
+    {
+      "id": "activity-a747fbf7",
+      "time": "2026-03-12T19:27:14.777Z",
+      "icon": "receipt_long",
+      "tone": "primary",
+      "title": "新订单进入系统",
+      "content": "订单 #1004 已由 张先生 提交，等待商家接单。",
+      "timeLabel": "刚刚"
+    },
+    {
+      "id": "activity-1",
+      "icon": "account_circle",
+      "tone": "primary",
+      "title": "新商家入驻申请",
+      "content": "“乐活便利店” 提交了入驻资质。",
+      "time": "2026-03-13T06:30:00.000Z",
+      "timeLabel": "2分钟前"
+    },
+    {
+      "id": "activity-2",
+      "icon": "check_circle",
+      "tone": "green",
+      "title": "审核通过",
+      "content": "商家 “鲜果派对” 的促销活动已审核通过。",
+      "time": "2026-03-13T06:17:00.000Z",
+      "timeLabel": "15分钟前"
+    },
+    {
+      "id": "activity-3",
+      "icon": "report",
+      "tone": "orange",
+      "title": "系统警报",
+      "content": "支付接口响应延迟超过 2s，请及时跟进。",
+      "time": "2026-03-13T05:32:00.000Z",
+      "timeLabel": "1小时前"
+    }
+  ],
+  "sessions": {
+    "274e766147a43bf986864a9a8412406e46dc3008721b45a4": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-12T19:23:28.504Z"
+    },
+    "83cf6b84dc5d2ab95bccb46cb734d639aa6d44ec8b3e2b60": {
+      "userId": "user-merchant-1",
+      "role": "merchant",
+      "createdAt": "2026-03-12T19:28:33.207Z"
+    }
+  }
+}

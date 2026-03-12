@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>商家端 - 菜品管理</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Work Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 lg:px-40 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl">restaurant_menu</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">菜品管理系统</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden">
+<div class="text-slate-500 bg-slate-100 dark:bg-slate-800 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-slate-800 focus:ring-0 h-full placeholder:text-slate-500 px-4 text-base" placeholder="搜索菜品名称..." value=""/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar of a smiling man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col px-6 lg:px-40 py-8">
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h1 class="text-3xl font-bold text-slate-900 dark:text-slate-100">菜品列表</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">管理您的门店菜品、价格与库存状态</p>
+</div>
+<button class="flex items-center justify-center rounded-lg h-12 px-6 bg-primary text-white font-bold transition-all hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2">
+<span class="material-symbols-outlined">add</span>
+<span>新增菜品</span>
+</button>
+</div>
+<!-- Tabs Filters -->
+<div class="mb-6">
+<div class="flex border-b border-slate-200 dark:border-slate-800 gap-8 overflow-x-auto no-scrollbar">
+<a class="flex items-center border-b-2 border-primary text-primary pb-4 px-2 font-bold whitespace-nowrap" href="#">
+                        全部菜品 <span class="ml-2 bg-primary/10 px-2 py-0.5 rounded-full text-xs">48</span>
+</a>
+<a class="flex items-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-4 px-2 font-medium hover:text-slate-700 dark:hover:text-slate-200 transition-colors whitespace-nowrap" href="#">
+                        已上架 <span class="ml-2 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-xs">42</span>
+</a>
+<a class="flex items-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-4 px-2 font-medium hover:text-slate-700 dark:hover:text-slate-200 transition-colors whitespace-nowrap" href="#">
+                        已下架 <span class="ml-2 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-xs">6</span>
+</a>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="overflow-x-auto @container">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300 w-24">预览图</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300 min-w-[200px]">菜品名称</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300">销售价格</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300">当前库存</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300">销售状态</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300 text-right">操作管理</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Item 1 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-16 h-16 shadow-sm border border-slate-200 dark:border-slate-700" data-alt="Gourmet salad with fresh vegetables and egg" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNPTa2YtalIX602P85h8EPQVf0uGaCkcszZFmI10SCQO8oPE4i4yVfQL671L_hfR8XHkTVD3sLoH4Dkxpn-ro1TdRtkFs8xVn0Nlp9rFYYQ8dGyJWdeWjIlAkFwbQNgsF8k-sNrdNvxSHELPfiAXpg9SlivPrtJr7OAsNPWaG6aE2oeE10B4qYhSN3z2VlOsTGAWPDfH00neWjnqWaB4nRkm16cjPFuVTjPjAfk7pKKZBJVpTOMa_HWv72S6K0KVW0AY5Fc2o6n64");'></div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-100 font-bold">澳洲西冷牛排</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">分类：主菜 | ID: 10293</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-primary">￥128.00</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">88 份</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-2"></span>
+                                        销售中
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3 text-sm">
+<button class="text-primary hover:underline font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">edit</span> 编辑
+                                        </button>
+<button class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_downward</span> 下架
+                                        </button>
+<button class="text-red-500 hover:text-red-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">delete</span> 删除
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-16 h-16 shadow-sm border border-slate-200 dark:border-slate-700" data-alt="Italian pasta with tomato sauce and basil" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCZmdpC79E5iIpdz5N8G5K0nbgpdIOyjsV3GVqCd2DcJHCyFgk71HY_qRmvf7lA4arvIDuJ6cUvXtUVCCBbPWkq4ltLTZ_dfmtluepkeSfjXw1FIWZaMKqsOlUIazCX-HtW18r_9HPWKrPpUap7TvLL6pDetUZm-Uj99x1X-sLuaFOI8EoOSRQK2bQEpKKWRzjJMDDWpVwguMQGQWLV4zYVPHcmLbSgcA6rlkuf81sV38ueUw4D75VOHc2S3CF1YIuLddZPLAg2Gg");'></div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-100 font-bold">番茄肉酱意面</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">分类：面食 | ID: 10294</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-primary">￥58.00</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">120 份</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-2"></span>
+                                        销售中
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3 text-sm">
+<button class="text-primary hover:underline font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">edit</span> 编辑
+                                        </button>
+<button class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_downward</span> 下架
+                                        </button>
+<button class="text-red-500 hover:text-red-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">delete</span> 删除
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-16 h-16 shadow-sm border border-slate-200 dark:border-slate-700" data-alt="Latte art coffee in a white ceramic cup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCuYJDzf-W2T9Tg4oOQ9KXPETx8Q5cHdPS_0HhBxar0AJzLW6dcEkjVqSHWBdDXe9BxQ0Gqs-aDP8J_TIGeU8-2l04yD70Ib1d3yD56X7ZqhU9NAu48B7En0i5-LEdRA3pkb4OViEut_H_mESBY7yiub07eSKzjuDMuBg4T6nOYbw1wjMlV3RMIL2ED1KgDN4wBwQtheMITUsclQD__Z6uhXwSsDxM2pEU6-gw4Tm_Llj0YQJpZjxAMJzkbKmVgwWLv2HHkM4kwU9c");'></div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-100 font-bold">精品拉花拿铁</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">分类：饮品 | ID: 10295</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-primary">￥32.00</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300 font-bold text-red-500">0 份</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-2"></span>
+                                        已售罄
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3 text-sm">
+<button class="text-primary hover:underline font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">edit</span> 编辑
+                                        </button>
+<button class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_upward</span> 上架
+                                        </button>
+<button class="text-red-500 hover:text-red-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">delete</span> 删除
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Item 4 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-16 h-16 shadow-sm border border-slate-200 dark:border-slate-700" data-alt="Chocolate glazed donut with colorful sprinkles" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxXdCXoQdCjfwqEpoTL6KkCqQmzBfvV4yP7wzhKzikcy_0-vuNreMtWfjQbnhePPUMsDl-Euz-2R1ehCbv9jpaEKrlvfx0QNEwznmmjGS84OoXcUKDwFZR7BeQSm7gbtIKv1M5P7cwNcuXk9yUd5fhFhQS8M81FILS4wpybmY3gqw8JV2C755fpL8ICj5uVy32UU-DY7EPYDCp2d1D3JpjKn1-7vYJAlfbM_C2KD3kOl4wByHJgRsZC6rtqjWPnRn_37MO2VrhoQg");'></div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-slate-100 font-bold">巧克力甜甜圈</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">分类：甜品 | ID: 10296</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-primary">￥18.00</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">45 份</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-500 mr-2"></span>
+                                        已下架
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3 text-sm">
+<button class="text-primary hover:underline font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">edit</span> 编辑
+                                        </button>
+<button class="text-green-600 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_upward</span> 上架
+                                        </button>
+<button class="text-red-500 hover:text-red-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">delete</span> 删除
+                                        </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-6 border-t border-slate-100 dark:border-slate-800">
+<p class="text-sm text-slate-500 dark:text-slate-400">显示 1 到 4 共 48 条记录</p>
+<div class="flex items-center gap-2">
+<button class="flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="text-sm font-bold flex size-9 items-center justify-center text-white rounded-lg bg-primary">1</button>
+<button class="text-sm font-medium flex size-9 items-center justify-center text-slate-600 dark:text-slate-300 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors">2</button>
+<button class="text-sm font-medium flex size-9 items-center justify-center text-slate-600 dark:text-slate-300 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors">3</button>
+<span class="text-slate-400">...</span>
+<button class="text-sm font-medium flex size-9 items-center justify-center text-slate-600 dark:text-slate-300 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors">12</button>
+<button class="flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 lg:px-40 py-6 text-center text-slate-500 dark:text-slate-400 text-sm">
+<p>© 2024 智能餐饮管理后台. 保留所有权利.</p>
+</footer>
+</div>
+</div>
+</body></html>

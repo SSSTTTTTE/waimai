@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ec7f13",
+              "background-light": "#f8f7f6",
+              "background-dark": "#221910",
+            },
+            fontFamily: {
+              "display": ["Work Sans", "Noto Sans SC", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 md:px-40 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl">restaurant</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold tracking-tight">美食外卖</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary/10 transition-colors" id="logout-button" title="退出登录">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+</button>
+<div class="bg-primary/20 rounded-full p-1 border border-primary/30">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzhgZM4Jo-3rsK8lQiJHEd2S52apS7Up-3E_QqjFimgetVnit3y79nD_FyUzk9lcqJBJ3KBSmeDRv2We6VJOqPLADUtMEjeVVILLNMKcMDW9wT9hPiKVuKRHKypqValSEnF6lLwcGmK4GjWtbOYg934OSriT4oX-lasudSoFxbNmY-x28JA5gobAkGm_ULU6L2QiBKA72F4y6weY_LVXmK3_3vI7hCojDU7rw_-gYowVqnp5wh5XmsosMGtcD0q0-8jrklXCPRQ-8");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-[960px] mx-auto w-full px-4 py-6">
+<!-- Search Bar -->
+<div class="mb-6">
+<label class="relative flex items-center w-full h-14 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-primary/10 focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<div class="pl-4 text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 px-4 text-lg" id="home-search-input" placeholder="搜索菜品、商家名称" value=""/>
+<button class="mr-2 bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors" id="home-search-button" type="button">搜索</button>
+</label>
+</div>
+<!-- Category Navigation -->
+<div class="flex gap-3 mb-8 overflow-x-auto no-scrollbar pb-2" id="category-container">
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">restaurant_menu</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-medium">全部</p>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined">ramen_dining</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">中餐</p>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined">fastfood</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">快餐</p>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined">cake</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">甜品</p>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined">set_meal</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">日料</p>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined">soup_kitchen</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">火锅</p>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer">
+<div class="size-14 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-primary border border-primary/10 hover:border-primary transition-all">
+<span class="material-symbols-outlined">local_bar</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">饮品</p>
+</div>
+</div>
+<!-- Promotion Banner -->
+<div class="mb-8 rounded-2xl overflow-hidden relative h-40 bg-primary/10 border border-primary/20">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent z-10"></div>
+<div class="relative z-20 p-6 flex flex-col justify-center h-full text-white">
+<h3 class="text-2xl font-bold mb-1">周末狂欢季</h3>
+<p class="opacity-90">下单即享满 50 减 15</p>
+<button class="mt-3 bg-white text-primary w-fit px-4 py-1.5 rounded-full text-sm font-bold" id="coupon-button" type="button">立即领取</button>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 bg-center bg-cover" data-alt="Delicious food spread banner" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCkrAOPE3FChsUU6FOCqgpLR96Z0a7BEFz66qeYEzwnmEeHsvBdhf_EDSqplzSxSYz26L8x7m_HyWksdrX0zdPURG_mdKyIqg4RRcsIQ_mOofvNWISLMmthyH8SAe2X-yVIpqHIB_m6FAqsX49CB1hDMGU74zhx4oqLiBJwD-I7RSE9axlZf8qRjvpQPZpfo5Jn7lZPcH4Qc_2tpXFlYcli2r5XRf7BuViOp4td7Ke_HpUpEdwirpBXWIB2H93LX8Vg9-k1E3invwQ");'></div>
+</div>
+<!-- Recommended Dishes Section -->
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold">热门推荐</h2>
+<a class="text-primary text-sm font-medium flex items-center gap-1" href="#">查看全部 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span></a>
+</div>
+<div class="grid grid-cols-1 gap-4" id="dish-container">
+<!-- Dish Item 1 -->
+<div class="group flex items-stretch gap-4 rounded-2xl bg-white dark:bg-slate-800 p-3 shadow-sm hover:shadow-md transition-shadow border border-primary/5">
+<div class="w-32 h-32 md:w-40 md:h-40 shrink-0 bg-center bg-no-repeat bg-cover rounded-xl" data-alt="Kung Pao Chicken dish with rice" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqplsqyEKFqgOn8s8ld7-82mmd85vD4V9LQhtOhEAjseKPB2c_DPRW9awU8pX0BdBBbweodsfE63iwshhO-nFHj9Xf6sYQ_rLfbniTnTRSmKPDmpHIcN0by5nJVSudj3ziw6eWpYZ9Hfwy3adnnEuRMxCbR9iVMdNg2Ou4obXY6p2pX2XAV9NbqSmOCEPFaO0vN-HsjtFSq49iysF_qdLYiIMPhENoyq2LWDBOeqejKWjIGa3jULAq7y61OrJ86N-C6vfjYDu-vxo");'></div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-xs text-primary">store</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">老四川餐馆 · 4.8分</p>
+</div>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">招牌宫保鸡丁套餐</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-1">包含：宫保鸡丁、米饭、时令蔬菜、老火例汤</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-primary text-lg font-bold">￥32.00</span>
+<span class="text-slate-400 text-xs line-through">￥45.00</span>
+</div>
+<button class="flex size-9 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Item 2 -->
+<div class="group flex items-stretch gap-4 rounded-2xl bg-white dark:bg-slate-800 p-3 shadow-sm hover:shadow-md transition-shadow border border-primary/5">
+<div class="w-32 h-32 md:w-40 md:h-40 shrink-0 bg-center bg-no-repeat bg-cover rounded-xl" data-alt="Pepperoni pizza fresh from oven" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZHUvqeHS9nTKPuqGpikj31kB9ljdZD1-3fT-k83Fpmd18OeMwe4Z_fYmLu6p_hpq9OUSfUQsDIegT4wO5S1t0m235BUHfNkjx_rfMQ0vYCCIUiWfakYEoY7J418w4rYS3kLobdzjr6Y_LGLrh6ySIZgB4rHnoP5KYYaTWoQFO1FxqAPpVfdPPaM14hcQhgAhljsndE3GocBL0EXBwWDdhhT00oVPMovfZXzy0RjPrfSzGjNROy2rcfvxzEUj7WE1zD2q4FR6adYU");'></div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-xs text-primary">store</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">必胜披萨坊 · 4.5分</p>
+</div>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">经典意式培根披萨</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-1">12寸中份，满溢芝士与精选培根</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-primary text-lg font-bold">￥58.00</span>
+</div>
+<button class="flex size-9 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dish Item 3 -->
+<div class="group flex items-stretch gap-4 rounded-2xl bg-white dark:bg-slate-800 p-3 shadow-sm hover:shadow-md transition-shadow border border-primary/5">
+<div class="w-32 h-32 md:w-40 md:h-40 shrink-0 bg-center bg-no-repeat bg-cover rounded-xl" data-alt="Healthy salad bowl with avocado and eggs" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8B3Xag6pOZllyaRfy7Bkk1Kz9QHEzlCEVSq02daNG_ra2fNYGQ2oz1WnLPuEffglpgLz0no7eYFoOlbKr2yLNOqtkkKsD_zD4o24jyS2AERTWj-KmF_Y1ZbSnKmGiHijJ2Dth66QJ2yXuyUrOcIozPris7DUEYCjIzhlhCA7M4DScIDsYH2dlgZT9hqcIvquo_QtwBXYbceGxP6ISWitbe4pyBu93-62sJLfVqQ_Y7Mw4i-OcuutSC_WQ7ffeQMYvo0kpNyxcXHw");'></div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-xs text-primary">store</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">轻食实验室 · 4.9分</p>
+</div>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">牛油果能量沙拉</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-1">低脂低热量，健康减脂首选</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-primary text-lg font-bold">￥36.00</span>
+</div>
+<button class="flex size-9 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Action Bar -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[500px] bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 h-16 rounded-full shadow-2xl z-50 px-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-3xl">shopping_basket</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold size-5 flex items-center justify-center rounded-full border-2 border-slate-900 dark:border-slate-100" id="cart-count">2</span>
+</div>
+<div class="flex flex-col">
+<span class="text-lg font-bold" id="cart-total">￥90.00</span>
+<span class="text-[10px] opacity-70" id="cart-fee">预估配送费 ￥5</span>
+</div>
+</div>
+<button class="bg-primary text-white px-8 py-2 rounded-full font-bold hover:bg-primary/90 transition-colors" id="checkout-button" type="button">
+                    去结算
+                </button>
+</div>
+<div class="h-24"></div> <!-- Spacer for floating bar -->
+</main>
+<!-- Bottom Tab Navigation -->
+<nav class="sticky bottom-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-primary/10 flex justify-around items-center py-2 px-4">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] mt-0.5 font-medium">首页</span>
+</button>
+<button class="flex flex-col items-center text-slate-400" id="discover-button" type="button">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] mt-0.5 font-medium">发现</span>
+</button>
+<button class="flex flex-col items-center text-slate-400" id="orders-button" type="button">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] mt-0.5 font-medium">订单</span>
+</button>
+<button class="flex flex-col items-center text-slate-400" id="profile-button" type="button">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] mt-0.5 font-medium">我的</span>
+</button>
+</nav>
+</div>
+</div>
+<script defer src="/js/api.js"></script>
+<script defer src="/js/home.js"></script>
+</body></html>

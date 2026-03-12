@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>商家管理后台 - 仪表盘</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 bg-background-light dark:bg-background-dark px-6 py-3 lg:px-10">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl">storefront</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">商家管理后台</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg bg-primary/5 dark:bg-primary/10">
+<div class="flex items-center justify-center pl-4 text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full border-none bg-transparent px-2 text-base focus:ring-0 placeholder:text-primary/40" placeholder="搜索订单或商品" value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/5 hover:bg-primary/10 text-slate-900 dark:text-slate-100 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/5 hover:bg-primary/10 text-slate-900 dark:text-slate-100 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary/20 bg-cover bg-center border-2 border-primary/20" data-alt="User profile avatar icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI')"></div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-background-light dark:bg-background-dark p-4 gap-6">
+<div class="flex flex-col">
+<h1 class="text-lg font-bold">老王私房菜</h1>
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-green-500"></span>
+<p class="text-primary text-sm font-medium leading-normal">营业中</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white shadow-md shadow-primary/20" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-semibold">仪表盘</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-sm font-medium">订单管理</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium">商品管理</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">reviews</span>
+<p class="text-sm font-medium">评价管理</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+<p class="text-sm font-medium">店铺设置</p>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col p-4 lg:p-8 max-w-7xl mx-auto w-full">
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">今日营收</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<p class="text-3xl font-bold">¥1,280.00</p>
+<div class="flex items-center gap-1 text-green-600 text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12.5% 自昨日</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">待处理订单</p>
+<span class="material-symbols-outlined text-primary">pending_actions</span>
+</div>
+<p class="text-3xl font-bold">12</p>
+<div class="flex items-center gap-1 text-red-500 text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+<span>5个紧急待处理</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">今日已完结</p>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<p class="text-3xl font-bold">45</p>
+<div class="flex items-center gap-1 text-green-600 text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+8.2% 达标</span>
+</div>
+</div>
+</div>
+<!-- Tabs Section -->
+<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex bg-primary/5 p-1 rounded-xl w-fit">
+<button class="px-6 py-2 rounded-lg bg-primary text-white font-bold text-sm transition-all shadow-sm">待接单</button>
+<button class="px-6 py-2 rounded-lg text-slate-600 dark:text-slate-400 font-bold text-sm hover:text-primary transition-all">配送中</button>
+<button class="px-6 py-2 rounded-lg text-slate-600 dark:text-slate-400 font-bold text-sm hover:text-primary transition-all">已完成</button>
+</div>
+<div class="text-sm font-medium text-slate-500 bg-white dark:bg-slate-800 p-2 rounded-lg border border-primary/10">
+                    最后更新: 14:32:05
+                </div>
+</div>
+<!-- Order List Header -->
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold">实时订单列表</h2>
+<button class="text-primary flex items-center gap-1 text-sm font-semibold hover:underline">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                    刷新数据
+                </button>
+</div>
+<!-- Order List Container -->
+<div class="flex flex-col gap-4">
+<!-- Order Card 1: Waiting to Accept -->
+<div class="bg-white dark:bg-slate-800/40 border border-primary/10 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-primary/5 bg-primary/5">
+<div class="flex flex-wrap items-center gap-3">
+<span class="bg-primary text-white text-xs font-bold px-2.5 py-1 rounded">#1024</span>
+<span class="font-bold text-lg">招牌红烧肉套餐 +2</span>
+<span class="text-slate-500 text-sm">下单时间: 14:28</span>
+</div>
+<div class="text-lg font-bold text-primary">¥78.00</div>
+</div>
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">person</span>
+<span class="font-medium">张先生 138****0000</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary text-lg">location_on</span>
+<span>软件园二期14号楼302室</span>
+</div>
+<div class="mt-2 text-sm font-medium text-red-500 bg-red-50 dark:bg-red-500/10 w-fit px-2 py-0.5 rounded">
+                                备注: 尽量快点，饿坏了，不要香菜。
+                            </div>
+</div>
+<div class="flex gap-3 shrink-0">
+<button class="px-5 py-2.5 rounded-lg border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">拒单</button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">接单</button>
+</div>
+</div>
+</div>
+<!-- Order Card 2: In Production -->
+<div class="bg-white dark:bg-slate-800/40 border border-primary/10 rounded-xl overflow-hidden shadow-sm">
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-primary/5 bg-primary/5">
+<div class="flex flex-wrap items-center gap-3">
+<span class="bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded">#1022</span>
+<span class="font-bold text-lg">手撕包菜, 农家小炒肉, 大米饭 x2</span>
+<span class="text-slate-500 text-sm">下单时间: 14:15</span>
+</div>
+<div class="text-lg font-bold text-primary">¥56.50</div>
+</div>
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">person</span>
+<span class="font-medium">李女士 150****8888</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary text-lg">location_on</span>
+<span>万科金域蓝湾A座505</span>
+</div>
+<div class="mt-2 flex items-center gap-2 text-sm font-medium text-primary">
+<span class="material-symbols-outlined text-sm animate-pulse">chef_hat</span>
+                                制作中 (预计10分钟后出餐)
+                            </div>
+</div>
+<div class="flex gap-3 shrink-0">
+<button class="px-8 py-2.5 rounded-lg bg-primary/10 text-primary border-2 border-primary/20 font-bold text-sm hover:bg-primary hover:text-white transition-all">完成制作</button>
+</div>
+</div>
+</div>
+<!-- Order Card 3: New Order -->
+<div class="bg-white dark:bg-slate-800/40 border-2 border-primary/40 rounded-xl overflow-hidden shadow-lg shadow-primary/5">
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-primary/10 bg-primary/10">
+<div class="flex flex-wrap items-center gap-3">
+<span class="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded animate-pulse">新订单</span>
+<span class="font-bold text-lg">特色大虾粉丝煲, 鲜榨芒果汁</span>
+<span class="text-slate-500 text-sm">下单时间: 刚刚</span>
+</div>
+<div class="text-lg font-bold text-primary">¥112.00</div>
+</div>
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">person</span>
+<span class="font-medium">陈先生 177****4321</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary text-lg">location_on</span>
+<span>金地国际广场C1栋1202</span>
+</div>
+</div>
+<div class="flex gap-3 shrink-0">
+<button class="px-5 py-2.5 rounded-lg border-2 border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">拒单</button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">接单</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Pagination Placeholder -->
+<div class="mt-8 flex items-center justify-center gap-4">
+<button class="p-2 rounded-lg bg-white dark:bg-slate-800 border border-primary/10 disabled:opacity-50">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="text-sm font-bold">第 1 / 5 页</span>
+<button class="p-2 rounded-lg bg-white dark:bg-slate-800 border border-primary/10">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+</div>
+</body></html>
