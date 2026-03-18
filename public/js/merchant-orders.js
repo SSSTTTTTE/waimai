@@ -1,5 +1,5 @@
 (() => {
-const { apiFetch, ensureRole, escapeHtml, formatCurrency } = window.WaimaiApp;
+const { apiFetch, ensureRole, escapeHtml, formatCurrency, logoutAndRedirect } = window.WaimaiApp;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const user = await ensureRole("merchant");
@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const filterButtons = document.querySelectorAll("[data-status-filter]");
   const refreshButton = document.getElementById("merchant-refresh");
   const searchInput = document.getElementById("merchant-search");
+  const headerAvatarButton = document.getElementById("merchant-avatar-button");
 
   async function loadOrders() {
     const payload = await apiFetch(
@@ -140,6 +141,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     event.preventDefault();
     window.alert(`当前登录商家：${user.name}`);
   });
+
+  headerAvatarButton?.addEventListener("click", logoutAndRedirect);
 
   await loadOrders();
 });

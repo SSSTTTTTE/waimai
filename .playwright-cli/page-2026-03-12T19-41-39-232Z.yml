@@ -1,0 +1,74 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e5]:
+          - generic [ref=e7]: shopping_basket
+          - heading "确认订单" [level=2] [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]:
+            - generic [ref=e11]: 购物车
+            - generic [ref=e12]: chevron_right
+            - generic [ref=e13]: 结算付款
+          - button "退出登录" [ref=e14] [cursor=pointer]
+      - main [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e19]:
+            - generic [ref=e20]:
+              - generic [ref=e22]: location_on
+              - generic [ref=e23]:
+                - generic [ref=e24]:
+                  - paragraph [ref=e25]: 深圳市南山区科技园北区
+                  - generic [ref=e26]: 公司
+                - paragraph [ref=e27]: 张先生 | 138****8888
+            - button "修改 chevron_right" [ref=e28] [cursor=pointer]:
+              - generic [ref=e29]: 修改
+              - generic [ref=e30]: chevron_right
+          - generic [ref=e32]:
+            - heading "已选菜品" [level=3] [ref=e34]
+            - generic [ref=e36]:
+              - generic [ref=e39]:
+                - paragraph [ref=e40]: 招牌宫保鸡丁套餐
+                - paragraph [ref=e41]: 微辣 / 标准份
+                - paragraph [ref=e42]: ￥32.00
+              - generic [ref=e43]:
+                - button "remove" [ref=e44] [cursor=pointer]:
+                  - generic [ref=e45]: remove
+                - generic [ref=e46]: "3"
+                - button "add" [ref=e47] [cursor=pointer]:
+                  - generic [ref=e48]: add
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - generic [ref=e51]: 商品总计
+              - generic [ref=e52]: ￥96.00
+            - generic [ref=e53]:
+              - generic [ref=e54]: 包装费
+              - generic [ref=e55]: ￥4.00
+            - generic [ref=e56]:
+              - generic [ref=e57]: 配送费
+              - generic [ref=e58]: 免运费
+            - generic [ref=e60]:
+              - generic [ref=e61]: 应付总计
+              - generic [ref=e62]: ￥100.00
+          - generic [ref=e63]:
+            - button "payments 货到付款 先收货，后支付" [ref=e64] [cursor=pointer]:
+              - generic [ref=e65]:
+                - generic [ref=e66]: payments
+                - generic [ref=e67]:
+                  - generic [ref=e68]: 货到付款
+                  - generic [ref=e69]: 先收货，后支付
+            - button "account_balance_wallet 在线支付 推荐使用" [ref=e72] [cursor=pointer]:
+              - generic [ref=e73]:
+                - generic [ref=e74]: account_balance_wallet
+                - generic [ref=e75]:
+                  - generic [ref=e76]: 在线支付
+                  - generic [ref=e77]: 推荐使用
+    - generic [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]: 订单总额
+        - generic [ref=e82]: ￥100.00
+      - button "确认下单 arrow_forward" [ref=e83] [cursor=pointer]:
+        - text: 确认下单
+        - generic [ref=e84]: arrow_forward
+  - contentinfo [ref=e85]:
+    - paragraph [ref=e86]: © 2024 精选美食速递. 清爽简约 · 品质生活

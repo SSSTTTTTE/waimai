@@ -1,5 +1,5 @@
 (() => {
-const { apiFetch, ensureRole, escapeHtml } = window.WaimaiApp;
+const { apiFetch, ensureRole, escapeHtml, logoutAndRedirect } = window.WaimaiApp;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const user = await ensureRole("admin");
@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const tableBody = document.getElementById("admin-table-body");
   const activityList = document.getElementById("admin-activity-list");
   const cityList = document.getElementById("admin-city-list");
+  const headerAvatarButton = document.getElementById("admin-avatar-button");
 
   function toneClass(tone) {
     return {
@@ -177,6 +178,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("admin-create-action")?.addEventListener("click", () => {
     window.alert(`当前登录管理员：${user.name}`);
   });
+
+  headerAvatarButton?.addEventListener("click", logoutAndRedirect);
 
   await loadOverview();
 });

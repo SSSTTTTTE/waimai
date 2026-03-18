@@ -1,5 +1,5 @@
 (() => {
-const { apiFetch, ensureRole, escapeHtml, formatCurrency } = window.WaimaiApp;
+const { apiFetch, ensureRole, escapeHtml, formatCurrency, logoutAndRedirect } = window.WaimaiApp;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const user = await ensureRole("customer");
@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const totalLargeNode = document.getElementById("summary-total-large");
   const paymentOptions = document.querySelectorAll("[data-payment]");
   const confirmButton = document.getElementById("place-order");
+  const headerAvatarButton = document.getElementById("cart-avatar-button");
 
   async function loadCart() {
     const payload = await apiFetch("/api/customer/cart", { method: "GET", headers: {} });
@@ -137,6 +138,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       window.alert(error.message);
     }
   });
+
+  headerAvatarButton?.addEventListener("click", logoutAndRedirect);
 
   await loadCart();
 });

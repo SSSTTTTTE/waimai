@@ -1,0 +1,140 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: restaurant
+      - heading "美食外卖" [level=2] [ref=e7]
+    - generic [ref=e8]:
+      - button "notifications" [ref=e9] [cursor=pointer]:
+        - generic [ref=e10]: notifications
+      - button "退出登录" [ref=e11] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e15]:
+      - generic [ref=e17]: search
+      - textbox "search 搜索" [ref=e18]:
+        - /placeholder: 搜索菜品、商家名称
+      - button "搜索" [ref=e19] [cursor=pointer]
+    - generic [ref=e20]:
+      - button "restaurant_menu 全部" [ref=e21] [cursor=pointer]:
+        - generic [ref=e23]: restaurant_menu
+        - paragraph [ref=e24]: 全部
+      - button "ramen_dining 中餐" [ref=e25] [cursor=pointer]:
+        - generic [ref=e27]: ramen_dining
+        - paragraph [ref=e28]: 中餐
+      - button "fastfood 快餐" [ref=e29] [cursor=pointer]:
+        - generic [ref=e31]: fastfood
+        - paragraph [ref=e32]: 快餐
+      - button "cake 甜品" [ref=e33] [cursor=pointer]:
+        - generic [ref=e35]: cake
+        - paragraph [ref=e36]: 甜品
+      - button "set_meal 日料" [ref=e37] [cursor=pointer]:
+        - generic [ref=e39]: set_meal
+        - paragraph [ref=e40]: 日料
+      - button "soup_kitchen 火锅" [ref=e41] [cursor=pointer]:
+        - generic [ref=e43]: soup_kitchen
+        - paragraph [ref=e44]: 火锅
+      - button "local_bar 饮品" [ref=e45] [cursor=pointer]:
+        - generic [ref=e47]: local_bar
+        - paragraph [ref=e48]: 饮品
+    - generic [ref=e51]:
+      - heading "周末狂欢季" [level=3] [ref=e52]
+      - paragraph [ref=e53]: 下单即享满 50 减 15
+      - button "立即领取" [ref=e54] [cursor=pointer]
+    - generic [ref=e56]:
+      - heading "热门推荐" [level=2] [ref=e57]
+      - link "查看全部 arrow_forward_ios" [ref=e58] [cursor=pointer]:
+        - /url: "#"
+        - text: 查看全部
+        - generic [ref=e59]: arrow_forward_ios
+    - generic [ref=e60]:
+      - generic [ref=e63]:
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]: store
+            - paragraph [ref=e67]: 老王私房菜 · 4.8分
+          - heading "测试" [level=3] [ref=e68]
+          - paragraph [ref=e69]: 中餐 热门菜品
+        - generic [ref=e70]:
+          - generic [ref=e72]: ￥100.00
+          - button "add" [ref=e73] [cursor=pointer]:
+            - generic [ref=e74]: add
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - generic [ref=e80]: store
+            - paragraph [ref=e81]: 必胜披萨坊 · 4.5分
+          - heading "经典意式培根披萨" [level=3] [ref=e82]
+          - paragraph [ref=e83]: 12寸中份，满溢芝士与精选培根
+        - generic [ref=e84]:
+          - generic [ref=e86]: ￥58.00
+          - button "add" [ref=e87] [cursor=pointer]:
+            - generic [ref=e88]: add
+      - generic [ref=e91]:
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - generic [ref=e94]: store
+            - paragraph [ref=e95]: 轻食实验室 · 4.9分
+          - heading "牛油果能量沙拉" [level=3] [ref=e96]
+          - paragraph [ref=e97]: 低脂低热量，健康减脂首选
+        - generic [ref=e98]:
+          - generic [ref=e100]: ￥36.00
+          - button "add" [ref=e101] [cursor=pointer]:
+            - generic [ref=e102]: add
+      - generic [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - generic [ref=e108]: store
+            - paragraph [ref=e109]: 东京食研所 · 4.7分
+          - heading "三文鱼寿司拼盘" [level=3] [ref=e110]
+          - paragraph [ref=e111]: 新鲜三文鱼搭配醋饭，现点现做
+        - generic [ref=e112]:
+          - generic [ref=e113]:
+            - generic [ref=e114]: ￥68.00
+            - generic [ref=e115]: ￥88.00
+          - button "add" [ref=e116] [cursor=pointer]:
+            - generic [ref=e117]: add
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - generic [ref=e122]:
+            - generic [ref=e123]: store
+            - paragraph [ref=e124]: 九宫格火锅 · 4.9分
+          - heading "经典双人火锅套餐" [level=3] [ref=e125]
+          - paragraph [ref=e126]: 牛肉卷、毛肚、蔬菜拼盘与招牌锅底
+        - generic [ref=e127]:
+          - generic [ref=e128]:
+            - generic [ref=e129]: ￥128.00
+            - generic [ref=e130]: ￥158.00
+          - button "add" [ref=e131] [cursor=pointer]:
+            - generic [ref=e132]: add
+      - generic [ref=e135]:
+        - generic [ref=e136]:
+          - generic [ref=e137]:
+            - generic [ref=e138]: store
+            - paragraph [ref=e139]: 甜点时间 · 4.4分
+          - heading "巧克力甜甜圈" [level=3] [ref=e140]
+          - paragraph [ref=e141]: 外脆内软，撒满缤纷糖针
+        - generic [ref=e142]:
+          - generic [ref=e144]: ￥18.00
+          - button "add" [ref=e145] [cursor=pointer]:
+            - generic [ref=e146]: add
+    - generic [ref=e147]:
+      - generic [ref=e148]:
+        - generic [ref=e149]:
+          - generic [ref=e150]: shopping_basket
+          - generic [ref=e151]: "3"
+        - generic [ref=e152]:
+          - generic [ref=e153]: ￥100.00
+          - generic [ref=e154]: 本单免配送费
+      - button "去结算" [ref=e155] [cursor=pointer]
+  - navigation [ref=e157]:
+    - button "home 首页" [ref=e158] [cursor=pointer]:
+      - generic [ref=e159]: home
+      - generic [ref=e160]: 首页
+    - button "explore 发现" [ref=e161] [cursor=pointer]:
+      - generic [ref=e162]: explore
+      - generic [ref=e163]: 发现
+    - button "description 订单" [ref=e164] [cursor=pointer]:
+      - generic [ref=e165]: description
+      - generic [ref=e166]: 订单
+    - button "person 我的" [ref=e167] [cursor=pointer]:
+      - generic [ref=e168]: person
+      - generic [ref=e169]: 我的

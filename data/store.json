@@ -148,9 +148,9 @@
       "description": "包含：宫保鸡丁、米饭、时令蔬菜、老火例汤",
       "spec": "微辣 / 标准份",
       "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCqplsqyEKFqgOn8s8ld7-82mmd85vD4V9LQhtOhEAjseKPB2c_DPRW9awU8pX0BdBBbweodsfE63iwshhO-nFHj9Xf6sYQ_rLfbniTnTRSmKPDmpHIcN0by5nJVSudj3ziw6eWpYZ9Hfwy3adnnEuRMxCbR9iVMdNg2Ou4obXY6p2pX2XAV9NbqSmOCEPFaO0vN-HsjtFSq49iysF_qdLYiIMPhENoyq2LWDBOeqejKWjIGa3jULAq7y61OrJ86N-C6vfjYDu-vxo",
-      "stock": 37,
+      "stock": 34,
       "isOnSale": false,
-      "sales": 129,
+      "sales": 132,
       "internalCode": "10293"
     },
     {
@@ -259,14 +259,46 @@
   "carts": {
     "user-customer-1": [
       {
-        "dishId": "dish-1",
-        "quantity": 3
+        "dishId": "dish-13b6c64d",
+        "quantity": 5
       }
     ],
     "user-customer-2": [],
     "user-customer-3": []
   },
   "orders": [
+    {
+      "id": "order-46dd3943",
+      "displayId": 1005,
+      "customerId": "user-customer-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-1",
+          "name": "招牌宫保鸡丁套餐",
+          "quantity": 3,
+          "price": 32
+        }
+      ],
+      "subtotal": 96,
+      "packagingFee": 4,
+      "deliveryFee": 0,
+      "total": 100,
+      "paymentMethod": "cod",
+      "status": "pending",
+      "isUrgent": true,
+      "note": "货到付款，请备齐零钱。",
+      "createdAt": "2026-03-12T19:44:05.077Z",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****8888",
+        "detail": "深圳市南山区科技园北区"
+      },
+      "contactName": "张先生",
+      "contactPhone": "138****0001"
+    },
     {
       "id": "order-427e85f1",
       "displayId": 1004,
@@ -432,9 +464,9 @@
     "activeUsersTrend": "+12%",
     "merchantCount": 1250,
     "merchantTrend": "+5.4%",
-    "todayOrders": 3421,
+    "todayOrders": 3422,
     "todayOrdersTrend": "-2.1%",
-    "gmv": 458330,
+    "gmv": 458430,
     "gmvTrend": "+8.2%",
     "cityDistribution": [
       {
@@ -452,6 +484,15 @@
     ]
   },
   "activities": [
+    {
+      "id": "activity-b58aa6f3",
+      "time": "2026-03-12T19:44:05.077Z",
+      "icon": "receipt_long",
+      "tone": "primary",
+      "title": "新订单进入系统",
+      "content": "订单 #1005 已由 张先生 提交，等待商家接单。",
+      "timeLabel": "刚刚"
+    },
     {
       "id": "activity-94924b07",
       "time": "2026-03-12T19:31:59.512Z",
@@ -504,10 +545,20 @@
       "role": "customer",
       "createdAt": "2026-03-12T19:23:28.504Z"
     },
-    "83cf6b84dc5d2ab95bccb46cb734d639aa6d44ec8b3e2b60": {
-      "userId": "user-merchant-1",
-      "role": "merchant",
-      "createdAt": "2026-03-12T19:28:33.207Z"
+    "2d29c91a04ce4abff5e93a6d14d87f55cc9d3e59e7536154": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-12T19:43:51.449Z"
+    },
+    "eb2f5628b45db4a2f25f05cb677b4841c88cf1ebb622c19c": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-15T17:19:06.019Z"
+    },
+    "36138374a504520bbb7a7b7e3f385b7031ec25745a0c1d46": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T07:15:18.599Z"
     }
   }
 }

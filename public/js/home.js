@@ -1,5 +1,5 @@
 (() => {
-const { apiFetch, ensureRole, escapeHtml, formatCurrency, clearSession } = window.WaimaiApp;
+const { apiFetch, ensureRole, escapeHtml, formatCurrency, logoutAndRedirect } = window.WaimaiApp;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const user = await ensureRole("customer");
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const cartTotal = document.getElementById("cart-total");
   const cartFee = document.getElementById("cart-fee");
   const checkoutButton = document.getElementById("checkout-button");
-  const logoutButton = document.getElementById("logout-button");
+  const headerAvatarButton = document.getElementById("home-avatar-button");
   const discoverButton = document.getElementById("discover-button");
   const ordersButton = document.getElementById("orders-button");
   const profileButton = document.getElementById("profile-button");
@@ -146,15 +146,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     window.location.href = "/cart";
   });
 
-  logoutButton?.addEventListener("click", async () => {
-    try {
-      await apiFetch("/api/logout", { method: "POST", body: JSON.stringify({}) });
-    } catch (_error) {
-    } finally {
-      clearSession();
-      window.location.href = "/login";
-    }
-  });
+  headerAvatarButton?.addEventListener("click", logoutAndRedirect);
 
   couponButton?.addEventListener("click", () => {
     window.alert("优惠券已经放入你的账户，结算时会自动使用。");

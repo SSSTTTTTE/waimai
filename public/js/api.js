@@ -20,6 +20,16 @@ function clearSession() {
   window.localStorage.removeItem(USER_KEY);
 }
 
+async function logoutAndRedirect() {
+  try {
+    await apiFetch("/api/logout", { method: "POST", body: JSON.stringify({}) });
+  } catch (_error) {
+  } finally {
+    clearSession();
+    window.location.href = "/login";
+  }
+}
+
 async function apiFetch(url, options = {}) {
   const headers = new Headers(options.headers || {});
   headers.set("Content-Type", "application/json");
@@ -95,6 +105,7 @@ window.WaimaiApp = {
   formatCurrency,
   getToken,
   getUser,
+  logoutAndRedirect,
   redirectByRole,
   saveSession,
 };

@@ -1,5 +1,5 @@
 (() => {
-const { apiFetch, ensureRole, escapeHtml, formatCurrency } = window.WaimaiApp;
+const { apiFetch, ensureRole, escapeHtml, formatCurrency, logoutAndRedirect } = window.WaimaiApp;
 
 document.addEventListener("DOMContentLoaded", async () => {
   const user = await ensureRole("merchant");
@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const countSelling = document.getElementById("dish-count-selling");
   const countOffline = document.getElementById("dish-count-offline");
   const paginationSummary = document.getElementById("dish-pagination-summary");
+  const headerAvatarButton = document.getElementById("merchant-avatar-button");
 
   async function loadDishes() {
     const payload = await apiFetch(
@@ -153,6 +154,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       await loadDishes();
     }
   });
+
+  headerAvatarButton?.addEventListener("click", logoutAndRedirect);
 
   await loadDishes();
 });
