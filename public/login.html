@@ -46,6 +46,14 @@
 <span class="truncate">获取帮助</span>
 </button>
 </header>
+<!-- Inline Help Panel -->
+<div class="hidden mx-4 mt-2 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm" id="login-help-panel">
+<p class="font-bold text-primary mb-2">演示账号</p>
+<p class="text-slate-600 dark:text-slate-400">用户端：13800000001 / 123456</p>
+<p class="text-slate-600 dark:text-slate-400">商家端：13800000002 / 123456</p>
+<p class="text-slate-600 dark:text-slate-400">管理员：13800000003 / 123456</p>
+<p class="mt-2 text-slate-500 text-xs">注册模式分两步完成，全程在当前页内操作。</p>
+</div>
 <main class="flex flex-1 justify-center py-12 px-6">
 <div class="layout-content-container flex flex-col max-w-[480px] flex-1">
 <div class="flex flex-col gap-3 pb-8">
@@ -82,6 +90,7 @@
 <button class="w-full h-14 bg-primary text-white rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-[0.98]" id="login-submit" type="button">
                             立即登录
                         </button>
+<p class="hidden text-sm text-center font-medium px-3 py-2 rounded-lg" id="login-inline-msg"></p>
 <div class="relative py-4">
 <div class="absolute inset-0 flex items-center">
 <div class="w-full border-t border-primary/10"></div>

@@ -21,25 +21,111 @@ document.addEventListener("DOMContentLoaded", async () => {
   const cartFee = document.getElementById("cart-fee");
   const checkoutButton = document.getElementById("checkout-button");
   const headerAvatarButton = document.getElementById("home-avatar-button");
+  const notificationButton = document.querySelector("header button:not(#home-avatar-button)");
   const discoverButton = document.getElementById("discover-button");
   const ordersButton = document.getElementById("orders-button");
   const profileButton = document.getElementById("profile-button");
   const couponButton = document.getElementById("coupon-button");
+  const homeTabButton = document.querySelector("nav button:not(#discover-button):not(#orders-button):not(#profile-button)");
+  const viewAllLink = document.querySelector('main a[href="#"]');
+  const inlineMsg = document.getElementById("home-inline-msg");
+
+  function showInlineMsg(text, isError) {
+    if (!inlineMsg) { return; }
+    inlineMsg.textContent = text;
+    inlineMsg.className = `text-sm font-medium px-4 py-2 rounded-lg ${isError ? "bg-red-50 text-red-600 border border-red-200" : "bg-green-50 text-green-700 border border-green-200"} fixed bottom-20 left-1/2 -translate-x-1/2 z-50 shadow-md`;
+    inlineMsg.classList.remove("hidden");
+    setTimeout(() => inlineMsg.classList.add("hidden"), 3000);
+  }
+
+  function setButtonBusy(button, busy) {
+    if (!button) {
+      return;
+    }
+    button.disabled = busy;
+  }
+
+  async function runWithLock(button, task) {
+    if (button?.disabled) {
+      return;
+    }
+
+    setButtonBusy(button, true);
+    try {
+      await task();
+    } finally {
+      setButtonBusy(button, false);
+    }
+  }
 
   async function loadHome() {
     const payload = await apiFetch(
       `/api/customer/home?category=${encodeURIComponent(state.category)}&q=${encodeURIComponent(state.keyword)}`,
       { method: "GET", headers: {} },
     );
+    const itemCount = Number.isInteger(payload.cart.itemCount) && payload.cart.itemCount > 0
+      ? payload.cart.itemCount
+      : 0;
+    const total = Number.isFinite(payload.cart.total) && payload.cart.total > 0 ? payload.cart.total : 0;
+    const deliveryFee = Number.isFinite(payload.cart.deliveryFee) && payload.cart.deliveryFee > 0
+      ? payload.cart.deliveryFee
+      : 0;
 
     renderCategories(payload.categories, payload.activeCategory);
     renderDishes(payload.dishes);
-    cartCount.textContent = payload.cart.itemCount;
-    cartTotal.textContent = formatCurrency(payload.cart.total);
+    cartCount.textContent = itemCount;
+    cartTotal.textContent = formatCurrency(total);
     cartFee.textContent =
-      payload.cart.deliveryFee > 0 ? `预估配送费 ${formatCurrency(payload.cart.deliveryFee)}` : "本单免配送费";
-    checkoutButton.disabled = payload.cart.itemCount === 0;
-    checkoutButton.classList.toggle("opacity-50", payload.cart.itemCount === 0);
+      deliveryFee > 0 ? `预估配送费 ${formatCurrency(deliveryFee)}` : "本单免配送费";
+    checkoutButton.disabled = itemCount === 0;
+    checkoutButton.classList.toggle("opacity-50", itemCount === 0);
+  }
+
+  const ordersPanel = document.getElementById("orders-panel");
+  const profilePanel = document.getElementById("profile-panel");
+  document.getElementById("profile-logout-btn")?.addEventListener("click", logoutAndRedirect);
+
+  function showInlinePanel(panel) {
+    if (!panel) {
+      return;
+    }
+    const isVisible = !panel.classList.contains("hidden");
+    document.querySelectorAll(".inline-panel").forEach((p) => p.classList.add("hidden"));
+    if (!isVisible) {
+      panel.classList.remove("hidden");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  async function renderOrdersPanel() {
+    const contentEl = document.getElementById("orders-panel-content");
+    if (!ordersPanel || !contentEl) {
+      return;
+    }
+    contentEl.innerHTML = `<p class="text-sm text-slate-400 py-2">加载中...</p>`;
+    try {
+      const payload = await apiFetch("/api/customer/orders", { method: "GET", headers: {} });
+      if (!payload.orders.length) {
+        contentEl.innerHTML = `<p class="text-sm text-slate-500 py-2 text-center">暂无历史订单，先去点餐吧。</p>`;
+        return;
+      }
+      contentEl.innerHTML = payload.orders
+        .slice(0, 5)
+        .map(
+          (order) => `
+          <div class="flex items-center justify-between py-2 border-b border-primary/5 last:border-0">
+            <div>
+              <p class="text-sm font-semibold">#${escapeHtml(String(order.displayId))} ${escapeHtml(order.merchantName)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(order.statusLabel)}</p>
+            </div>
+            <span class="text-sm font-bold text-primary">${formatCurrency(order.total)}</span>
+          </div>
+        `,
+        )
+        .join("");
+    } catch (error) {
+      contentEl.innerHTML = `<p class="text-sm text-red-500 py-2">${escapeHtml(error.message)}</p>`;
+    }
   }
 
   function renderCategories(categories, activeCategory) {
@@ -117,21 +203,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     dishContainer.querySelectorAll(".add-to-cart").forEach((button) => {
       button.addEventListener("click", async () => {
-        try {
+        await runWithLock(button, async () => {
           await apiFetch("/api/customer/cart", {
             method: "POST",
             body: JSON.stringify({ dishId: button.dataset.dishId, quantity: 1 }),
           });
           await loadHome();
-        } catch (error) {
-          window.alert(error.message);
-        }
+        }).catch((error) => {
+          showInlineMsg(error.message, true);
+        });
       });
     });
   }
 
   searchButton?.addEventListener("click", async () => {
-    state.keyword = searchInput.value.trim();
+    state.keyword = searchInput?.value?.trim() || "";
     await loadHome();
   });
 
@@ -148,13 +234,53 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   headerAvatarButton?.addEventListener("click", logoutAndRedirect);
 
-  couponButton?.addEventListener("click", () => {
-    window.alert("优惠券已经放入你的账户，结算时会自动使用。");
+  discoverButton?.addEventListener("click", async () => {
+    state.category = "全部";
+    state.keyword = "";
+    searchInput.value = "";
+    await loadHome();
+    searchInput.focus();
   });
 
-  discoverButton?.addEventListener("click", () => window.alert("发现页还在补充中，当前先聚焦下单主流程。"));
-  ordersButton?.addEventListener("click", () => window.location.href = "/cart");
-  profileButton?.addEventListener("click", () => window.alert(`当前登录：${user.name}`));
+  notificationButton?.addEventListener("click", async () => {
+    await renderOrdersPanel();
+    showInlinePanel(ordersPanel);
+  });
+
+  couponButton?.addEventListener("click", () => {
+    couponButton.textContent = "已领取 ✓";
+    couponButton.disabled = true;
+  });
+
+  ordersButton?.addEventListener("click", async () => {
+    await renderOrdersPanel();
+    showInlinePanel(ordersPanel);
+  });
+  profileButton?.addEventListener("click", () => {
+    if (profilePanel) {
+      profilePanel.querySelector("[data-profile-name]")?.textContent && null;
+      const nameEl = profilePanel.querySelector("[data-profile-name]");
+      const phoneEl = profilePanel.querySelector("[data-profile-phone]");
+      if (nameEl) {
+        nameEl.textContent = user.account || user.name;
+      }
+      if (phoneEl) {
+        phoneEl.textContent = user.phone;
+      }
+    }
+    showInlinePanel(profilePanel);
+  });
+  homeTabButton?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  viewAllLink?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    state.category = "全部";
+    state.keyword = "";
+    searchInput.value = "";
+    await loadHome();
+    dishContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   await loadHome();
 });

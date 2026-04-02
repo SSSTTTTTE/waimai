@@ -22,6 +22,30 @@ document.addEventListener("DOMContentLoaded", async () => {
   const refreshButton = document.getElementById("merchant-refresh");
   const searchInput = document.getElementById("merchant-search");
   const headerAvatarButton = document.getElementById("merchant-avatar-button");
+  const headerButtons = document.querySelectorAll("header .flex.gap-2 button");
+  const noticeButton = headerButtons[0];
+  const settingsButton = headerButtons[1];
+  const dashboardLink = document.querySelector('aside nav a[href="#"]');
+  const storeSettingsLink = document.querySelectorAll('aside nav a[href="#"]')[2];
+  const paginationButtons = document.querySelectorAll("main .mt-8 button");
+  const inlineMsg = document.getElementById("merchant-orders-inline-msg");
+
+  function showInlineMsg(text, isError) {
+    if (!inlineMsg) { return; }
+    inlineMsg.textContent = text;
+    inlineMsg.className = `text-sm font-medium px-4 py-2 rounded-lg ${isError ? "bg-red-50 text-red-600 border border-red-200" : "bg-green-50 text-green-700 border border-green-200"} fixed bottom-4 left-1/2 -translate-x-1/2 z-50 shadow-md`;
+    inlineMsg.classList.remove("hidden");
+    setTimeout(() => inlineMsg.classList.add("hidden"), 3000);
+  }
+
+  filterButtons.forEach((button) => {
+    if (button.dataset.statusFilter === "preparing") {
+      button.textContent = "制作中";
+    }
+    if (button.dataset.statusFilter === "completed") {
+      button.textContent = "配送进度";
+    }
+  });
 
   async function loadOrders() {
     const payload = await apiFetch(
@@ -52,6 +76,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             ? "bg-red-500 text-white"
             : order.badgeColor === "blue"
               ? "bg-blue-500 text-white"
+              : order.badgeColor === "orange"
+                ? "bg-orange-500 text-white"
+                : order.badgeColor === "primary"
+                  ? "bg-primary text-white"
               : order.badgeColor === "green"
                 ? "bg-green-500 text-white"
                 : "bg-slate-400 text-white";
@@ -107,7 +135,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           });
           await loadOrders();
         } catch (error) {
-          window.alert(error.message);
+          showInlineMsg(error.message, true);
         }
       });
     });
@@ -137,9 +165,35 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("merchant-nav-orders")?.setAttribute("href", "/merchant/orders");
   document.getElementById("merchant-nav-dishes")?.setAttribute("href", "/merchant/dishes");
+
+  // Fix active sidebar highlight based on current path
+  const activeNavClass = "flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white shadow-md shadow-primary/20";
+  const inactiveNavClass = "flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all";
+  const currentPath = window.location.pathname;
+  document.querySelectorAll("aside nav a").forEach((link) => {
+    const href = link.getAttribute("href");
+    link.className = (href && href !== "#" && currentPath.startsWith(href)) ? activeNavClass : inactiveNavClass;
+  });
+
   document.getElementById("merchant-nav-settings")?.addEventListener("click", (event) => {
     event.preventDefault();
-    window.alert(`当前登录商家：${user.name}`);
+  });
+  dashboardLink?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    await loadOrders();
+  });
+  storeSettingsLink?.addEventListener("click", (event) => {
+    event.preventDefault();
+  });
+  noticeButton?.addEventListener("click", () => {
+    statsPending.closest(".rounded-xl")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  settingsButton?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  paginationButtons.forEach((button) => {
+    button.addEventListener("click", loadOrders);
   });
 
   headerAvatarButton?.addEventListener("click", logoutAndRedirect);

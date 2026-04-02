@@ -7,19 +7,15 @@
       "phone": "13800000001",
       "maskedPhone": "138****0001",
       "password": "123456",
-      "membership": "黄金会员",
-      "state": "green",
-      "stateLabel": "活跃中",
-      "registeredAt": "2023-10-15",
-      "lastSeen": "10分钟前",
-      "internalCode": "882941",
       "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCni9BNz1Ko9y5-WDMybd_fIFmHRgYa9eghuuCoGSEcAauekjas2Mh-B1CSN7u8uYBf_uItLQhw_l-mpJF5cgbKL_ayc2KupDiCnPmr_AGMhu2TSv6VVCEUhuISKlDE8V9bYUsCP7C9uO2TEhUCTILiOj0IXSPbYvTe1sRa2sQR_VF1axHBKS4SbunQw1t9XPvhaIi0wK17L102I8uCSl4cyNVvPeOuqEfeeaqeZjHOgsrchnBpu0fPEUdg6r34fJUUpdrr0hoocyM",
       "address": {
         "tag": "公司",
         "contactName": "张先生",
         "contactPhone": "138****8888",
-        "detail": "深圳市南山区科技园北区"
-      }
+        "detail": "深圳市南山区科技园北区 1"
+      },
+      "account": "张先生",
+      "isActive": true
     },
     {
       "id": "user-customer-2",
@@ -28,19 +24,15 @@
       "phone": "13800000011",
       "maskedPhone": "138****0011",
       "password": "123456",
-      "membership": "普通用户",
-      "state": "green",
-      "stateLabel": "活跃中",
-      "registeredAt": "2023-11-02",
-      "lastSeen": "2小时前",
-      "internalCode": "882956",
       "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCgL71lvVuYCeMuqdoWGf7m-rtTeBizzT-tX1UrYnmNz6w-wb0fQ-SS6QTGCm9iZ1in-9Gj5rpx3Vd6eaFpzJLpc_4RFvEqioFC2MF6sy7XTKXlZQbLWP1-Tl_IZFWyjt3-upfXS7U8SJPO6khWawDOO-oUrZ1v9W9BPS4sSoQmuz7ldBmxdWlFEDi60i3Ui4CMXMNuEmutWz5PGXh9hGTiTFmrj_ODnNKCybOUWPB0ZXgu2gmgOHMi3Xml8vHojZCKrHPaWDkDVbw",
       "address": {
         "tag": "家",
         "contactName": "王晓芳",
         "contactPhone": "138****0011",
         "detail": "上海市浦东新区世纪大道 88 号"
-      }
+      },
+      "account": "王晓芳",
+      "isActive": true
     },
     {
       "id": "user-customer-3",
@@ -49,19 +41,15 @@
       "phone": "13800000012",
       "maskedPhone": "138****0012",
       "password": "123456",
-      "membership": "白钻会员",
-      "state": "slate",
-      "stateLabel": "离线",
-      "registeredAt": "2023-12-20",
-      "lastSeen": "3天前",
-      "internalCode": "883012",
       "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwDPuHPC6_VhYvniEMw90gv1Lsl4HGNldHHJuot8jB7cYH_aMC82VKZ2tNKGNfXL3unxfwrD97v5CPDqIi4qaP4acbm9m7YSVbl5r7K5_klIm0EK6oBNAQcjjQMj6yEB0ZOK0Q9aU1E3OCFtTU750yJAmLh2ah2t7tr5b1-25OgMWepgezstuBxC-CQGPj0FnPa2F6XPEPbJfXTpSc6eMtIJByaLycRP02DWowGgm-_1gbhxBGICsJQvczI1GfC3OTBOuOgzh22Q0",
       "address": {
         "tag": "学校",
         "contactName": "刘明明",
         "contactPhone": "138****0012",
         "detail": "北京市海淀区中关村大街 100 号"
-      }
+      },
+      "account": "刘明明",
+      "isActive": true
     },
     {
       "id": "user-merchant-1",
@@ -71,7 +59,15 @@
       "phone": "13800000002",
       "maskedPhone": "138****0002",
       "password": "123456",
-      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI"
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI",
+      "account": "老王私房菜",
+      "isActive": true,
+      "address": {
+        "tag": "家",
+        "contactName": "老王私房菜",
+        "contactPhone": "138****0002",
+        "detail": "深圳市南山区科技园北区"
+      }
     },
     {
       "id": "user-admin-1",
@@ -80,42 +76,47 @@
       "phone": "13800000003",
       "maskedPhone": "138****0003",
       "password": "123456",
-      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuC-EUUpQqG6ALnGynsKlxO0CHzH0upW3C_Tor-9QzqZePyMNnHrbpUHH9Tcc_IgsOQfWeXajeIOEJr5dYtkRMHDhnCDHySAxfOOq1gnzv3GHNu6LTgFzPcUx-Cyy7ZNHIKarlhLDxFSLuzxoBKr9Z6JsFsE1AuXT0lIi1rtP9Anm9wCIhaU3uJA7P7bdpG8gVNvS8wczjxpa9i9V3quLk5Op9lB80qWsGGOTahfUcG0jX70snJlQm9Iwpt96XfLWPSmCYWITtHRBUU"
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuC-EUUpQqG6ALnGynsKlxO0CHzH0upW3C_Tor-9QzqZePyMNnHrbpUHH9Tcc_IgsOQfWeXajeIOEJr5dYtkRMHDhnCDHySAxfOOq1gnzv3GHNu6LTgFzPcUx-Cyy7ZNHIKarlhLDxFSLuzxoBKr9Z6JsFsE1AuXT0lIi1rtP9Anm9wCIhaU3uJA7P7bdpG8gVNvS8wczjxpa9i9V3quLk5Op9lB80qWsGGOTahfUcG0jX70snJlQm9Iwpt96XfLWPSmCYWITtHRBUU",
+      "account": "系统管理员",
+      "isActive": true,
+      "address": {
+        "tag": "家",
+        "contactName": "系统管理员",
+        "contactPhone": "138****0003",
+        "detail": "深圳市南山区科技园北区"
+      }
     }
   ],
   "merchants": [
     {
       "id": "merchant-1",
       "name": "老王私房菜",
-      "category": "中餐",
-      "joinedAt": "2023-01-08",
-      "weeklyOrders": 268,
       "state": "green",
       "statusLabel": "营业中",
-      "internalCode": "M1024",
-      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI"
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuAobkgWc_CgkLwB6_Bc-42Y_t9YNKACXaqG_Z4lxDFfxGFmiBkxdCfC9OIoiznAz5P1F8ampcoBGkCbEIFXjkBTvtXOQgwk1h82PO4F2TW-sYil8jB0iak59VP5-Oy4oBVVJI5nnjGKUrI2tDyJBLIOCwOjMY5Xyw8EQEYjaD7C90oIiaAoHuELvo1Ap2sScmknCfSdMyidsVG9f6gUdeOJ7VeKMJ5wNw62JSH3THWKjBhR-6dpFpi0nT2lftvsoZ9x-KXaHM4IMhI",
+      "phone": "13800000002",
+      "address": "深圳市南山区科技园北区",
+      "isOpen": true
     },
     {
       "id": "merchant-2",
       "name": "鲜果派对",
-      "category": "饮品",
-      "joinedAt": "2023-04-11",
-      "weeklyOrders": 194,
       "state": "green",
       "statusLabel": "营业中",
-      "internalCode": "M1058",
-      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0"
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0",
+      "phone": "13800000000",
+      "address": "深圳市南山区科技园北区",
+      "isOpen": true
     },
     {
       "id": "merchant-3",
       "name": "乐活便利店",
-      "category": "商超",
-      "joinedAt": "2024-02-18",
-      "weeklyOrders": 156,
       "state": "slate",
-      "statusLabel": "审核中",
-      "internalCode": "M1092",
-      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0"
+      "statusLabel": "休息中",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCwi3d-3vlgKYmuWuIiLCVbJ7_EKu-8CFrJM8vN1i6w_RK1wptnzOgqLqIQ6h1o7psvq35s1psL6EmkjSJAxfOgZ9MWcgm4evmpaLd5Y6Q3G6lp9y-pE89gKX4dm3KOEdAUunA6TNS0YoNwEsZybwmeJd7HxMJACKyffzcVg4RybHxw64J6PHyPOGa9FG_A_9x3YblSayThNf7i0TDkf6xIWlvV8IwxcId0hNmGzDF7ABetXajGBX6m1jb2EnVpF3EgaxfTEk5X7c0",
+      "phone": "13800000000",
+      "address": "深圳市南山区科技园北区",
+      "isOpen": false
     }
   ],
   "dishes": [
@@ -131,9 +132,9 @@
       "description": "中餐 热门菜品",
       "spec": "标准份",
       "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBNPTa2YtalIX602P85h8EPQVf0uGaCkcszZFmI10SCQO8oPE4i4yVfQL671L_hfR8XHkTVD3sLoH4Dkxpn-ro1TdRtkFs8xVn0Nlp9rFYYQ8dGyJWdeWjIlAkFwbQNgsF8k-sNrdNvxSHELPfiAXpg9SlivPrtJr7OAsNPWaG6aE2oeE10B4qYhSN3z2VlOsTGAWPDfH00neWjnqWaB4nRkm16cjPFuVTjPjAfk7pKKZBJVpTOMa_HWv72S6K0KVW0AY5Fc2o6n64",
-      "stock": 30,
+      "stock": 22,
       "isOnSale": true,
-      "sales": 0,
+      "sales": 8,
       "internalCode": "10298"
     },
     {
@@ -165,9 +166,9 @@
       "description": "12寸中份，满溢芝士与精选培根",
       "spec": "12寸 / 经典款",
       "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBZHUvqeHS9nTKPuqGpikj31kB9ljdZD1-3fT-k83Fpmd18OeMwe4Z_fYmLu6p_hpq9OUSfUQsDIegT4wO5S1t0m235BUHfNkjx_rfMQ0vYCCIUiWfakYEoY7J418w4rYS3kLobdzjr6Y_LGLrh6ySIZgB4rHnoP5KYYaTWoQFO1FxqAPpVfdPPaM14hcQhgAhljsndE3GocBL0EXBwWDdhhT00oVPMovfZXzy0RjPrfSzGjNROy2rcfvxzEUj7WE1zD2q4FR6adYU",
-      "stock": 29,
+      "stock": 27,
       "isOnSale": true,
-      "sales": 97,
+      "sales": 99,
       "internalCode": "10294"
     },
     {
@@ -257,16 +258,110 @@
     }
   ],
   "carts": {
-    "user-customer-1": [
-      {
-        "dishId": "dish-13b6c64d",
-        "quantity": 5
-      }
-    ],
+    "user-customer-1": [],
     "user-customer-2": [],
     "user-customer-3": []
   },
   "orders": [
+    {
+      "id": "order-2eb85b69",
+      "displayId": 1008,
+      "customerId": "user-customer-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-2",
+          "name": "经典意式培根披萨",
+          "quantity": 2,
+          "price": 58
+        }
+      ],
+      "subtotal": 116,
+      "packagingFee": 4,
+      "deliveryFee": 0,
+      "total": 120,
+      "paymentMethod": "cod",
+      "status": "delivered",
+      "isUrgent": false,
+      "note": "货到付款，请备齐零钱。",
+      "createdAt": "2026-03-18T10:00:56.502Z",
+      "updatedAt": "2026-03-18T11:16:36.563Z",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****8888",
+        "detail": "深圳市南山区科技园北区 1"
+      },
+      "contactName": "张先生",
+      "contactPhone": "138****0001"
+    },
+    {
+      "id": "order-db078f68",
+      "displayId": 1007,
+      "customerId": "user-customer-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-13b6c64d",
+          "name": "测试",
+          "quantity": 3,
+          "price": 100
+        }
+      ],
+      "subtotal": 300,
+      "packagingFee": 4,
+      "deliveryFee": 0,
+      "total": 304,
+      "paymentMethod": "online",
+      "status": "pending",
+      "isUrgent": true,
+      "note": "模拟支付成功，等待商家接单。",
+      "createdAt": "2026-03-18T10:00:26.071Z",
+      "updatedAt": "2026-03-18T10:00:26.071Z",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****8888",
+        "detail": "深圳市南山区科技园北区 1"
+      },
+      "contactName": "张先生",
+      "contactPhone": "138****0001"
+    },
+    {
+      "id": "order-44e36483",
+      "displayId": 1006,
+      "customerId": "user-customer-1",
+      "merchantId": "merchant-1",
+      "merchantName": "老王私房菜",
+      "items": [
+        {
+          "dishId": "dish-13b6c64d",
+          "name": "测试",
+          "quantity": 5,
+          "price": 100
+        }
+      ],
+      "subtotal": 500,
+      "packagingFee": 4,
+      "deliveryFee": 0,
+      "total": 504,
+      "paymentMethod": "cod",
+      "status": "delivered",
+      "isUrgent": false,
+      "note": "货到付款，请备齐零钱。",
+      "createdAt": "2026-03-18T07:45:01.026Z",
+      "address": {
+        "tag": "公司",
+        "contactName": "张先生",
+        "contactPhone": "138****8888",
+        "detail": "深圳市南山区科技园北区 1"
+      },
+      "contactName": "张先生",
+      "contactPhone": "138****0001",
+      "updatedAt": "2026-03-18T07:45:52.148Z"
+    },
     {
       "id": "order-46dd3943",
       "displayId": 1005,
@@ -286,8 +381,8 @@
       "deliveryFee": 0,
       "total": 100,
       "paymentMethod": "cod",
-      "status": "pending",
-      "isUrgent": true,
+      "status": "preparing",
+      "isUrgent": false,
       "note": "货到付款，请备齐零钱。",
       "createdAt": "2026-03-12T19:44:05.077Z",
       "address": {
@@ -297,7 +392,8 @@
         "detail": "深圳市南山区科技园北区"
       },
       "contactName": "张先生",
-      "contactPhone": "138****0001"
+      "contactPhone": "138****0001",
+      "updatedAt": "2026-03-18T07:45:31.898Z"
     },
     {
       "id": "order-427e85f1",
@@ -330,8 +426,8 @@
       "deliveryFee": 0,
       "total": 130,
       "paymentMethod": "cod",
-      "status": "pending",
-      "isUrgent": true,
+      "status": "preparing",
+      "isUrgent": false,
       "note": "货到付款，请备齐零钱。",
       "createdAt": "2026-03-12T19:27:14.777Z",
       "address": {
@@ -341,7 +437,8 @@
         "detail": "深圳市南山区科技园北区"
       },
       "contactName": "张先生",
-      "contactPhone": "138****0001"
+      "contactPhone": "138****0001",
+      "updatedAt": "2026-03-18T07:45:32.248Z"
     },
     {
       "id": "order-1001",
@@ -362,8 +459,8 @@
       "deliveryFee": 0,
       "total": 78,
       "paymentMethod": "cod",
-      "status": "pending",
-      "isUrgent": true,
+      "status": "preparing",
+      "isUrgent": false,
       "note": "尽量快点，饿坏了，不要香菜。",
       "createdAt": "2026-03-13T06:28:00.000Z",
       "address": {
@@ -373,7 +470,8 @@
         "detail": "软件园二期14号楼302室"
       },
       "contactName": "张先生",
-      "contactPhone": "138****0000"
+      "contactPhone": "138****0000",
+      "updatedAt": "2026-03-18T07:45:33.656Z"
     },
     {
       "id": "order-1002",
@@ -406,7 +504,7 @@
       "deliveryFee": 0,
       "total": 56.5,
       "paymentMethod": "online",
-      "status": "completed",
+      "status": "delivered",
       "isUrgent": false,
       "note": "预计10分钟后出餐",
       "createdAt": "2026-03-13T06:15:00.000Z",
@@ -445,7 +543,7 @@
       "deliveryFee": 0,
       "total": 112,
       "paymentMethod": "cod",
-      "status": "completed",
+      "status": "delivered",
       "isUrgent": false,
       "note": "",
       "createdAt": "2026-03-13T04:12:00.000Z",
@@ -456,17 +554,18 @@
         "detail": "金地国际广场C1栋1202"
       },
       "contactName": "陈先生",
-      "contactPhone": "177****4321"
+      "contactPhone": "177****4321",
+      "updatedAt": "2026-03-13T04:12:00.000Z"
     }
   ],
   "platformMetrics": {
-    "activeUsers": 12840,
+    "activeUsers": 3,
     "activeUsersTrend": "+12%",
-    "merchantCount": 1250,
+    "merchantCount": 3,
     "merchantTrend": "+5.4%",
-    "todayOrders": 3422,
+    "todayOrders": 3425,
     "todayOrdersTrend": "-2.1%",
-    "gmv": 458430,
+    "gmv": 459358,
     "gmvTrend": "+8.2%",
     "cityDistribution": [
       {
@@ -485,58 +584,94 @@
   },
   "activities": [
     {
-      "id": "activity-b58aa6f3",
-      "time": "2026-03-12T19:44:05.077Z",
-      "icon": "receipt_long",
+      "id": "activity-b23f2c46",
+      "time": "2026-03-18T12:16:28.655Z",
+      "icon": "campaign",
       "tone": "primary",
-      "title": "新订单进入系统",
-      "content": "订单 #1005 已由 张先生 提交，等待商家接单。",
+      "title": "管理员创建活动",
+      "content": "用户巡检 已加入运营看板。",
       "timeLabel": "刚刚"
     },
     {
-      "id": "activity-94924b07",
-      "time": "2026-03-12T19:31:59.512Z",
+      "id": "activity-e561968e",
+      "time": "2026-03-18T12:16:27.984Z",
+      "icon": "campaign",
+      "tone": "primary",
+      "title": "管理员创建活动",
+      "content": "用户巡检 已加入运营看板。",
+      "timeLabel": "刚刚"
+    },
+    {
+      "id": "activity-d97aadeb",
+      "time": "2026-03-18T11:16:36.567Z",
+      "icon": "task_alt",
+      "tone": "green",
+      "title": "订单已送达",
+      "content": "订单 #1008 已完成送达。",
+      "timeLabel": "刚刚"
+    },
+    {
+      "id": "activity-d4a28e6c",
+      "time": "2026-03-18T10:03:11.437Z",
+      "icon": "local_shipping",
+      "tone": "primary",
+      "title": "配送状态更新",
+      "content": "订单 #1008 已进入配送中。",
+      "timeLabel": "刚刚"
+    },
+    {
+      "id": "activity-4f0e2e6a",
+      "time": "2026-03-18T10:02:00.192Z",
       "icon": "check_circle",
       "tone": "green",
       "title": "商家处理订单",
-      "content": "订单 #1022 已更新为「已完成」。",
+      "content": "订单 #1008 已更新为「待配送」。",
       "timeLabel": "刚刚"
     },
     {
-      "id": "activity-a747fbf7",
-      "time": "2026-03-12T19:27:14.777Z",
+      "id": "activity-966fe182",
+      "time": "2026-03-18T10:01:54.119Z",
+      "icon": "check_circle",
+      "tone": "green",
+      "title": "商家处理订单",
+      "content": "订单 #1008 已更新为「制作中」。",
+      "timeLabel": "刚刚"
+    },
+    {
+      "id": "activity-b85ee2cf",
+      "time": "2026-03-18T10:00:56.502Z",
       "icon": "receipt_long",
       "tone": "primary",
       "title": "新订单进入系统",
-      "content": "订单 #1004 已由 张先生 提交，等待商家接单。",
+      "content": "订单 #1008 已由 张先生 提交，等待商家接单。",
       "timeLabel": "刚刚"
     },
     {
-      "id": "activity-1",
-      "icon": "account_circle",
+      "id": "activity-4b4f4e30",
+      "time": "2026-03-18T10:00:26.071Z",
+      "icon": "receipt_long",
       "tone": "primary",
-      "title": "新商家入驻申请",
-      "content": "“乐活便利店” 提交了入驻资质。",
-      "time": "2026-03-13T06:30:00.000Z",
-      "timeLabel": "2分钟前"
+      "title": "新订单进入系统",
+      "content": "订单 #1007 已由 张先生 提交，等待商家接单。",
+      "timeLabel": "刚刚"
     },
     {
-      "id": "activity-2",
+      "id": "activity-5993052d",
+      "time": "2026-03-18T07:45:52.148Z",
       "icon": "check_circle",
       "tone": "green",
-      "title": "审核通过",
-      "content": "商家 “鲜果派对” 的促销活动已审核通过。",
-      "time": "2026-03-13T06:17:00.000Z",
-      "timeLabel": "15分钟前"
+      "title": "商家处理订单",
+      "content": "订单 #1006 已更新为「已完成」。",
+      "timeLabel": "刚刚"
     },
     {
-      "id": "activity-3",
-      "icon": "report",
-      "tone": "orange",
-      "title": "系统警报",
-      "content": "支付接口响应延迟超过 2s，请及时跟进。",
-      "time": "2026-03-13T05:32:00.000Z",
-      "timeLabel": "1小时前"
+      "id": "activity-3656ff92",
+      "time": "2026-03-18T07:45:33.657Z",
+      "icon": "check_circle",
+      "tone": "green",
+      "title": "商家处理订单",
+      "content": "订单 #1024 已更新为「制作中」。",
+      "timeLabel": "刚刚"
     }
   ],
   "sessions": {
@@ -559,6 +694,66 @@
       "userId": "user-customer-1",
       "role": "customer",
       "createdAt": "2026-03-18T07:15:18.599Z"
+    },
+    "d0d02991a9dbb82715dea1dd8d738db3c1bba9e28641c81e": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T07:43:31.277Z"
+    },
+    "1cf7211d99f998ac9e78975bb3ff821e120ecf2bdf9d6d94": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T07:58:17.671Z"
+    },
+    "5b201335f5a928fcea517d3474775672d7b5e727000e2641": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T09:55:10.989Z"
+    },
+    "173b4af72b26a5d296e08e74eeb621cfef7b28512bb5c4d4": {
+      "userId": "user-customer-2",
+      "role": "customer",
+      "createdAt": "2026-03-18T09:55:10.996Z"
+    },
+    "4c2b416c4a6b615bc131b57fd692adb64769aea044b20bae": {
+      "userId": "user-customer-3",
+      "role": "customer",
+      "createdAt": "2026-03-18T09:55:10.998Z"
+    },
+    "31fbf074f24331617d4f4bc6197a9545ac1bf61f0ff299be": {
+      "userId": "user-merchant-1",
+      "role": "merchant",
+      "createdAt": "2026-03-18T09:55:10.999Z"
+    },
+    "98bceb8dff0cd1c94a74016ed5fe12be7d70b905d448135f": {
+      "userId": "user-admin-1",
+      "role": "admin",
+      "createdAt": "2026-03-18T09:55:11.001Z"
+    },
+    "3975d4651cce560e188554db4b90f361cb147c7988413a1f": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T09:55:11.005Z"
+    },
+    "b797cdf5fd7712749b0d00493dd610a0eb278c1e8fde1ecf": {
+      "userId": "user-merchant-1",
+      "role": "merchant",
+      "createdAt": "2026-03-18T09:55:11.006Z"
+    },
+    "aa1335afd5bf1866280ec9ee3cfbbae95d3d2d1b4fb21855": {
+      "userId": "user-admin-1",
+      "role": "admin",
+      "createdAt": "2026-03-18T09:55:11.007Z"
+    },
+    "2251bca148cdab17d1733ca6e0b79cb7316af37793d40089": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T09:58:17.786Z"
+    },
+    "dab9d84e6cc1503c186fc7ca5a6031f7ac6c4dcd67cfd684": {
+      "userId": "user-customer-1",
+      "role": "customer",
+      "createdAt": "2026-03-18T09:59:23.569Z"
     }
   }
 }

@@ -22,11 +22,65 @@ document.addEventListener("DOMContentLoaded", async () => {
   const paymentOptions = document.querySelectorAll("[data-payment]");
   const confirmButton = document.getElementById("place-order");
   const headerAvatarButton = document.getElementById("cart-avatar-button");
+  const inlineMsg = document.getElementById("cart-inline-msg");
+  let isSubmittingOrder = false;
+  let addressEditing = null;
+
+  function showInlineMsg(text, isError) {
+    if (!inlineMsg) { return; }
+    inlineMsg.textContent = text;
+    inlineMsg.className = `text-sm text-center font-medium mt-2 mb-4 px-4 py-2 rounded-lg ${isError ? "bg-red-50 text-red-600 border border-red-200" : "bg-green-50 text-green-700 border border-green-200"}`;
+    inlineMsg.classList.remove("hidden");
+    if (isError) {
+      setTimeout(() => inlineMsg.classList.add("hidden"), 3000);
+    }
+  }
+
+  function getButtonQuantity(button) {
+    const quantityNode = button.parentElement?.children?.[1];
+    const currentQuantity = Number(quantityNode?.textContent || 0);
+    return Number.isFinite(currentQuantity) ? currentQuantity : 0;
+  }
+
+  function setButtonBusy(button, busy) {
+    if (!button) {
+      return;
+    }
+    button.disabled = busy;
+  }
+
+  function setAddressEditing(editing) {
+    addressTag.contentEditable = editing ? "true" : "false";
+    addressDetail.contentEditable = editing ? "true" : "false";
+    addressTag.spellcheck = false;
+    addressDetail.spellcheck = false;
+    const textNode = addressEdit.querySelector("span");
+    if (textNode) {
+      textNode.textContent = editing ? "保存" : "修改";
+    }
+    const iconNode = addressEdit.querySelector(".material-symbols-outlined");
+    if (iconNode) {
+      iconNode.textContent = editing ? "check" : "chevron_right";
+    }
+  }
+
+  function restoreAddressDraft() {
+    if (!addressEditing) {
+      return;
+    }
+    addressTag.textContent = addressEditing.tag;
+    addressDetail.textContent = addressEditing.detail;
+    addressEditing = null;
+    setAddressEditing(false);
+  }
 
   async function loadCart() {
     const payload = await apiFetch("/api/customer/cart", { method: "GET", headers: {} });
-    addressTag.textContent = payload.address.tag;
-    addressDetail.textContent = payload.address.detail;
+    if (!addressEditing) {
+      addressTag.textContent = payload.address.tag;
+      addressDetail.textContent = payload.address.detail;
+      setAddressEditing(false);
+    }
     addressContact.textContent = `${payload.address.contactName} | ${payload.address.contactPhone}`;
 
     subtotalNode.textContent = formatCurrency(payload.summary.subtotal);
@@ -83,9 +137,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     itemsContainer.querySelectorAll(".change-qty").forEach((button) => {
       button.addEventListener("click", async () => {
+        if (button.disabled) {
+          return;
+        }
+
         const dishId = button.dataset.dishId;
-        const current = Number(button.parentElement.querySelector("span").textContent);
+        const current = getButtonQuantity(button);
         const next = current + Number(button.dataset.change);
+        setButtonBusy(button, true);
         try {
           await apiFetch(`/api/customer/cart/${dishId}`, {
             method: "PATCH",
@@ -93,7 +152,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           });
           await loadCart();
         } catch (error) {
-          window.alert(error.message);
+          showInlineMsg(error.message, true);
+        } finally {
+          setButtonBusy(button, false);
         }
       });
     });
@@ -110,32 +171,68 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   addressEdit?.addEventListener("click", async () => {
-    const detail = window.prompt("请输入新的收货地址", addressDetail.textContent);
-    if (!detail) {
+    if (!addressEditing) {
+      addressEditing = {
+        tag: addressTag.textContent.trim(),
+        detail: addressDetail.textContent.trim(),
+      };
+      setAddressEditing(true);
+      addressDetail.focus();
       return;
     }
-    const tag = window.prompt("请输入地址标签", addressTag.textContent);
+
+    const tag = addressTag.textContent.trim();
+    const detail = addressDetail.textContent.trim();
+    if (!tag || !detail) {
+      showInlineMsg("地址标签和详细地址都不能为空。", true);
+      return;
+    }
+
     try {
       await apiFetch("/api/customer/address", {
         method: "PATCH",
         body: JSON.stringify({ detail, tag }),
       });
+      addressEditing = null;
+      setAddressEditing(false);
       await loadCart();
     } catch (error) {
-      window.alert(error.message);
+      showInlineMsg(error.message, true);
     }
   });
 
+  [addressTag, addressDetail].forEach((node) => {
+    node?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        restoreAddressDraft();
+      }
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        addressEdit.click();
+      }
+    });
+  });
+
   confirmButton?.addEventListener("click", async () => {
+    if (isSubmittingOrder) {
+      return;
+    }
+
+    isSubmittingOrder = true;
+    setButtonBusy(confirmButton, true);
     try {
       const payload = await apiFetch("/api/customer/checkout", {
         method: "POST",
         body: JSON.stringify({ paymentMethod }),
       });
-      window.alert(payload.message);
-      window.location.href = "/";
+      showInlineMsg(payload.message || "下单成功！正在跳转…", false);
+      setTimeout(() => { window.location.href = "/"; }, 1500);
     } catch (error) {
-      window.alert(error.message);
+      showInlineMsg(error.message, true);
+    } finally {
+      isSubmittingOrder = false;
+      setButtonBusy(confirmButton, false);
     }
   });
 

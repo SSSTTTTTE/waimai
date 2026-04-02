@@ -206,6 +206,32 @@
                 </button>
 </div>
 <div class="h-24"></div> <!-- Spacer for floating bar -->
+
+<!-- Inline Orders Panel -->
+<div class="hidden inline-panel mx-4 mb-4 rounded-2xl bg-white dark:bg-slate-800 border border-primary/10 shadow-lg p-4" id="orders-panel">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-bold text-base">我的订单</h3>
+<button class="text-slate-400 hover:text-slate-600" onclick="document.getElementById('orders-panel').classList.add('hidden')"><span class="material-symbols-outlined text-lg">close</span></button>
+</div>
+<div id="orders-panel-content"></div>
+</div>
+
+<!-- Inline Profile Panel -->
+<div class="hidden inline-panel mx-4 mb-4 rounded-2xl bg-white dark:bg-slate-800 border border-primary/10 shadow-lg p-4" id="profile-panel">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-bold text-base">我的账户</h3>
+<button class="text-slate-400 hover:text-slate-600" onclick="document.getElementById('profile-panel').classList.add('hidden')"><span class="material-symbols-outlined text-lg">close</span></button>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary">person</span></div>
+<div>
+<p class="font-semibold text-sm" data-profile-name></p>
+<p class="text-xs text-slate-500" data-profile-phone></p>
+</div>
+</div>
+<button class="mt-4 w-full text-sm font-bold text-red-500 border border-red-200 rounded-lg py-2 hover:bg-red-50 transition-colors" id="profile-logout-btn">退出登录</button>
+</div>
+
 </main>
 <!-- Bottom Tab Navigation -->
 <nav class="sticky bottom-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-primary/10 flex justify-around items-center py-2 px-4">
@@ -228,6 +254,7 @@
 </nav>
 </div>
 </div>
+<p class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 shadow-md text-sm font-medium px-4 py-2 rounded-lg" id="home-inline-msg"></p>
 <script defer src="/js/api.js"></script>
 <script defer src="/js/home.js"></script>
 </body></html>
